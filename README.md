@@ -90,11 +90,11 @@ A skill is either `<name>/SKILL.md` (directory bundle, may carry resources) or `
 
 | Project | Version | dsh version |
 |---|---|---|
-| `dsh-desktop` | **0.2.2** | `dsh-v0.2.2-rc.1` |
-| `dsh-desktop-hos` | **0.2.2** | `dsh-v0.2.2-rc.1` |
-| `dsh-desktop-ark` | **0.2.2** (built; on-device verification pending) | `dsh-v0.2.2-rc.1` |
-| `dsh-desktop-android` | **0.2.2** (built; 0.2.2 on-device verification in progress) | `dsh-v0.2.2-rc.1` |
-| `deepseek-harness` (submodule pin) | — | `dsh-v0.2.2-rc.1` |
+| `dsh-desktop` | **0.2.2** | `dsh-v0.2.2-rc.3` |
+| `dsh-desktop-hos` | **0.2.2** | `dsh-v0.2.2-rc.3` |
+| `dsh-desktop-ark` | **0.2.2** (built; on-device verification pending) | `dsh-v0.2.2-rc.3` |
+| `dsh-desktop-android` | **0.2.2** (built; 0.2.2 on-device verification in progress) | `dsh-v0.2.2-rc.3` |
+| `deepseek-harness` (submodule pin) | — | `dsh-v0.2.2-rc.3` |
 
 Each wrapper pins its own upstream dsh tag, which selects the matching `patches/<dsh-tag>/` in each project's
 build script. When any wrapper advances, update this table together with the product READMEs.

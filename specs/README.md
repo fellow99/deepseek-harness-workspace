@@ -47,6 +47,7 @@
 | 0.1.5 | [011-version-0.1.5/spec.md](./011-version-0.1.5/spec.md) | 升级到 `dsh-v0.1.5-rc.2`；窗口改系统标题栏、窗口状态、F11 |
 | 0.1.7 | [011-version-0.1.7/spec.md](./011-version-0.1.7/spec.md) | desktop 升级到 `dsh-v0.1.7-rc.2`；hos 本轮不发版 |
 | 0.2.0 | [011-version-0.2.0/spec.md](./011-version-0.2.0/spec.md) | desktop/hos 升级到 `dsh-v0.2.0-rc.2`；patch 适配 |
+| 0.2.2 | [011-version-0.2.2/spec.md](./011-version-0.2.2/spec.md) | desktop/hos/ark/android 升级到 `dsh-v0.2.2-rc.3` |
 | 0.2.1 | [011-version-0.2.1/spec.md](./011-version-0.2.1/spec.md) | desktop/hos 升级到 `dsh-v0.2.1-rc.2`；ark/android 对齐 |
 | 任务/用例 | `011-version-*/{tasks,test-cases}.md` | 各版本任务与验收 |
 
@@ -116,7 +117,7 @@
 
 | 编号 | 模块名 | 英文名 | 父工程目录 | 子工程使用 |
 |------|--------|--------|------------|------------|
-| 011 | 版本更新 | version | `011-version-0.1.5` ~ `0.2.1` | 父工程 |
+| 011 | 版本更新 | version | `011-version-0.1.5` ~ `0.2.2` | 父工程 |
 | 012 | 构建工作流 | building-workflow | `012-building-workflow` | desktop / android（hos/ark 暂无） |
 | 013 | 品牌化 | branding | `013-branding` | desktop / hos / ark / android |
 | 201 | dsh-market 插件市场 | dsh-market | `201-dsh-market` | desktop / hos / ark / android |

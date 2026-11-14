@@ -89,11 +89,11 @@ deepseek-harness-workspace/            # 本仓库 —— submodule 容器
 
 | 工程 | 版本 | 对应 dsh 版本 |
 |---|---|---|
-| `dsh-desktop` | **0.2.2** | `dsh-v0.2.2-rc.1` |
-| `dsh-desktop-hos` | **0.2.2** | `dsh-v0.2.2-rc.1` |
-| `dsh-desktop-ark` | **0.2.2**（已构建；真机验证待做） | `dsh-v0.2.2-rc.1` |
-| `dsh-desktop-android` | **0.2.2**（已构建；0.2.2 真机验证进行中） | `dsh-v0.2.2-rc.1` |
-| `deepseek-harness`（submodule 固定版本） | — | `dsh-v0.2.2-rc.1` |
+| `dsh-desktop` | **0.2.2** | `dsh-v0.2.2-rc.3` |
+| `dsh-desktop-hos` | **0.2.2** | `dsh-v0.2.2-rc.3` |
+| `dsh-desktop-ark` | **0.2.2**（已构建；真机验证待做） | `dsh-v0.2.2-rc.3` |
+| `dsh-desktop-android` | **0.2.2**（已构建；0.2.2 真机验证进行中） | `dsh-v0.2.2-rc.3` |
+| `deepseek-harness`（submodule 固定版本） | — | `dsh-v0.2.2-rc.3` |
 
 各封装工程按自身固定的上游 dsh tag，构建脚本据此选择对应的 `patches/<dsh-tag>/`。任一工程升级时，
 请同步更新本表与各产品 README。
