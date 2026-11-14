@@ -4,6 +4,7 @@
 > 范围：父工程 + `dsh-desktop`、`dsh-desktop-hos`、`dsh-desktop-ark`、`dsh-desktop-android`（官网 `dsh-desktop-website` 作为物料消费者一并约束）
 > Status: Implemented（as-built；各工程实现程度不同）
 > Last Updated: 2026-11-01
+> 修订 r2（包名）：013-branding-r2 将各交付版本的**应用级包名/bundleName** 纳入本模块统一登记，并落实 android 包重命名。签名/版本号仍属 `108-compliance-release` / `011-version-*`。
 
 ## 1. 模块概述
 
@@ -28,12 +29,14 @@
 - 四个交付版本的应用级品牌：应用名、应用/启动/窗口/通知图标、启动/窗口标题。
 - 品牌物料的分发/生成规则（复制或脚本生成）。
 - 应用级品牌与 `205-plugin-branding`（Web UI 品牌位）的职责边界。
+- 各交付版本的应用级**包名 / bundleName**（r2 起，本模块统一登记）。
 - 官网 favicon/wordmark 的物料消费（不作为主交付版本）。
 
 **不包含：**
 
 - Web UI 内部品牌位（侧栏 logo/名称、hero、document title）的具体实现——由各工程的 `205-plugin-branding` 负责。
-- 包名、签名、版本号、商店 listing 文案（属 `108-compliance-release` / `011-version-*`）。
+- **签名**、版本号、商店 listing 文案（属 `108-compliance-release` / `011-version-*`）。
+- 注：应用级包名/bundleName 自 `013-branding-r2` 起由本模块管理，签名材料与版本号不属本模块。
 - 商标注册、法务审核。
 
 ## 2. 用户故事
@@ -54,6 +57,16 @@
 
 > 应用名 `DSH Desktop Ark` 用于区分同一设备上的 Electron 版；该差异必须在 ark 的 013 spec 中显式登记。
 
+### 3.1 应用级包名 / bundleName（013-branding-r2）
+
+| 交付版本 | 平台标识 | 包名 / bundleName（r2） |
+|----------|----------|--------------------------|
+| dsh-desktop-android | applicationId/namespace + 源码包路径 | `top.fellow99.dsh.DshDesktopAndroid` |
+| dsh-desktop-hos | bundleName | `top.fellow99.dsh.DshDesktopHos` |
+| dsh-desktop-ark | bundleName | `top.fellow99.dsh.DshDesktopArk` |
+
+> r2 前：android 为 `org.fellow99.dsh.android`，hos 为 `org.fellow99.dsh.DshDesktop`，ark 为 `org.fellow99.dsh.DshDesktopArk`。
+
 ## 4. 功能需求
 
 ### 4.1 物料源
@@ -63,6 +76,10 @@
 - FR-013-003：物料源缺失时，分发/生成脚本 MUST 大声失败，MUST NOT 产生残缺产物。
 
 ### 4.2 应用级品牌（各子工程）
+
+- FR-013-016（r2）：android 的 `namespace`/`applicationId` MUST 为 `top.fellow99.dsh.DshDesktopAndroid`，且源码包目录与全部 `package`/`import` MUST 与之一致（`<src>/kotlin/top/fellow99/dsh/DshDesktopAndroid/**`）。
+- FR-013-017（r2）：hos 的 bundleName MUST 为 `top.fellow99.dsh.DshDesktopHos`，ark 的 bundleName MUST 为 `top.fellow99.dsh.DshDesktopArk`；其源码/配置中引用旧 bundleName 的位置（适配器、shortcuts_config 等）MUST 同步更新。
+- FR-013-018（r2）：包名/bundleName 变更 MUST 同步更新父工程及三个子工程的 013 spec。
 
 - FR-013-004：每个交付版本 MUST 有稳定的应用名，并与窗口/启动标题一致。
 - FR-013-005：桌面版 MUST 提供 Windows `.ico`、macOS `.icns`、Linux `.png` 打包图标，以及窗口/托盘图标。
@@ -131,7 +148,7 @@
 
 - 假设 `assets/logo.png` 为透明底品牌图，尺寸满足各平台缩放。
 - 约束：不改上游源码；Web 品牌位走扩展点/patch，并在 205/patch 中登记。
-- 约束：包名/签名/版本号不属本模块。
+- 约束：包名/bundleName 由本模块管理（r2 起），签名材料与版本号不属本模块。
 - 约束：官网不作为主交付版本，但其物料消费遵循同一物料源。
 
 ## 9. 依赖
