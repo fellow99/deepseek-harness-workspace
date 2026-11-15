@@ -66,7 +66,9 @@
 - [x] T5 端到端四项：① API KEY（环境变量注入、零落盘）② 创建工作区 dsh-func-test ③ 对话（DeepSeek-V4.1-Flash 真实应答）④ 图片分析（红圆/绿正方形/蓝三角多模态识别）全部 PASS
 - [x] T6 缺陷修复：build-dsh.mjs 步骤3补 `build:native-system`（全平台 flock system.node 缺失，workspace 空壳平台包所致；Windows 安全跳过、CI 无需 musl-gcc），真机空壳复现验证通过
 - [x] T7 代码自审 0 Critical/0 Important；测试报告 `logs/20261115-1/TEST_REPORT-第三轮-arm64真机端到端.md`
-- [ ] T8 修复提交 + 待批准 push（CI arm64 runner 排队，调度后复核 dist-ubuntu-arm64 含 system.node）
+- [x] T8 修复提交并 push：3160b12（flock）+ 93c1968（label）；CI run 43716608667 四 job 全 success，arm64 日志证实 `build:native-system` 产出 `linux-arm64/bin/glibc/system.node` 并随 dist-ubuntu-arm64 上传（SHA256 2f94ca58…fefc7）
+- [x] T11 修复 arm64 runner label：`ubuntu-24.04-arm-arm64`（无此托管 runner，永久 queued 6h40m）→ 标准 label `ubuntu-24.04-arm`（ci.yml + release.yml，提交 93c1968）；对照 pi-desktop 已验证范本，修复后 arm64 秒调度、零排队
+- [x] T12 CI 全绿验收：run 43716608667 windows/ubuntu-x64/macos/ubuntu-arm64 均 success；物理下载解包核验非必需（job 日志已是源头铁证），1GB artifact 下载过慢（~65KB/s）已停止
 - [ ] T9 Debian 12 x64（192.168.0.134）装 Xvfb + 复用 Playwright 套件跑相同四项
 - [ ] T10 Android 真机深度 GUI 自动化（当前仅启动级 DSH_READY/loopback 证据）
 

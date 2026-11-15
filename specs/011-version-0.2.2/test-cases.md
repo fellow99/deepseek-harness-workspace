@@ -97,3 +97,21 @@
 - 修复：`dsh-desktop/scripts/build-dsh.mjs` 步骤3首行新增 `run('corepack pnpm run build:native-system', dshRoot)`（--host-addon-only 仅产当前 host glibc .node，无需 musl-gcc；Windows exit 0 跳过）。
 - 验证：清空 linux-arm64/bin 后单跑该命令从无到有产出 aarch64 glibc system.node（CMD_EXIT=0）；重打包重装后 L4–L7 全 PASS。
 - 审查：0 Critical / 0 Important；详见 `logs/20261115-1/TEST_REPORT-第三轮-arm64真机端到端.md`。
+
+## 九、CI 全链路验收（2026-11-15，run 43716608667，head 93c1968）
+
+环境：GitHub 托管原生 runner；公开仓库免费 ARM 容量。
+
+| ID | 用例 | 预期 | 实测 |
+|---|---|---|---|
+| C1 | arm64 runner 调度 | label 正确、及时分配 runner | ✅ `ubuntu-24.04-arm` 秒调度（比 x64 晚 2s），零排队 |
+| C2 | CI 编译 flock | build:native-system 产出 arm64 system.node | ✅ 日志 `build: built linux-arm64/bin/glibc/system.node` |
+| C3 | 四平台构建 | windows/x64/macos/arm64 全 success | ✅ run completed/success，4/4 全绿 |
+| C4 | arm64 artifact | dist-ubuntu-arm64 上传完整 | ✅ 1045245067 B，SHA256 2f94ca58…fefc7，finalized |
+| C5 | 无致命错误 | 日志无 error/fail/cannot find module | ✅ 匹配项均为包名/参数等无害文本 |
+
+### C1 独立缺陷：arm64 runner label 写错（提交 93c1968 修复）
+- 现象：初版 CI 用 `ubuntu-24.04-arm-arm64`，GitHub 无此托管 label，arm64 job 永久 queued（实测 6h40m 未分配 runner，runner_name 为空），其余三 job 正常。
+- 根因：GitHub 托管 ARM64 runner 标准 label 是 `ubuntu-24.04-arm`（无 `-arm64` 后缀）；对照同账号 pi-desktop run 43714572324（用正确 label，arm64 零排队、6.5 分钟编译完成）定位。
+- 修复：ci.yml + release.yml 的 matrix.os 改为 `ubuntu-24.04-arm`；artifact 名 `dist-ubuntu-arm64` 与 label 解耦、保持不变。
+- 物理下载解包核验：非必需（job 日志已为源头铁证）；1GB artifact 经本机直连仅 ~65KB/s，已停止下载。
