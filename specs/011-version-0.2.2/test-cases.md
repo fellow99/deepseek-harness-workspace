@@ -76,3 +76,24 @@
 | R4（提交前缀） | ✅ 全部 Conventional Commits（build/docs） |
 | R5（无敏感信息） | ✅ 补丁/提交/文档无 API KEY |
 | R6（代码审查） | ✅ 0 Critical / 0 Important / 若干 Minor（非本轮引入） |
+
+## 八、Ubuntu arm64 真机端到端（2026-11-15 第三轮，Playwright 自动化）
+
+环境：Ubuntu 22.04.5/aarch64（192.168.0.119）、Xvfb :99（零 root 解包）、Playwright arm64 Chromium 直连进程内 dsh web；本地原生 electron-forge make 产物 deb/rpm/zip。
+
+| ID | 用例 | 步骤 | 预期 | 实测 |
+|---|---|---|---|---|
+| L1 | arm64 原生构建 | `npm run make`（zip/rpm/deb） | exit 0，产物均 ELF aarch64 | ✅ MAKE_EXIT=0；deb 298M/rpm 312M/zip 461M，6 个 .node 均 ARM aarch64，无 x86 泄漏 |
+| L2 | 载荷版本 | dsh-dist 内 @deepseek-ai/dsh | 0.2.2-rc.3 | ✅ 0.2.2-rc.3 |
+| L3 | host web 鉴权 | 带 token 首访/带 cookie/无 cookie | 303 种 cookie / 200 SPA / 401 | ✅ 303 / 200 / 401 符合设计 |
+| L4 | 配置 API KEY | `DEEPSEEK_API_KEY` 环境变量注入 | 生效且不落盘 | ✅ LLM 真实应答证明生效；.credentials.yaml 无 sk- 密钥 |
+| L5 | 创建工作区 | web 目录选择器选 /home/pi/dsh-func-test | 工作区切换成功 | ✅ 「默认工作区」→dsh-func-test，侧栏/主区同步 |
+| L6 | 一次对话 | 「介绍一下你自己」 | 收到模型回复 | ✅ DeepSeek-V4.1-Flash，1s，174 tok/s，PAGE_ERRORS=0 |
+| L7 | 图片分析 | 上传几何图形 PNG 提问 | 正确识别图形与颜色 | ✅ 红圆/绿正方形/蓝三角 + 读出文字，200 tok/s，PAGE_ERRORS=0 |
+| L8 | flock 原生模块 | 会话持久化加载 system.node | 无 Cannot find module | ⚠️→✅ 首测缺失（构建缺陷），补 build:native-system 重打包后 PASS |
+
+### L8 缺陷与修复记录
+- 根因：平台包以 `workspace:~` 引用、pnpm install 物化空壳（无 bin/），build-dsh.mjs 漏跑 `build:native-system`；全平台（linux x64/arm64、macOS）同类，Windows 走另一抛错路径，ark/android/hos 各有 flock shim/stub 不受影响。
+- 修复：`dsh-desktop/scripts/build-dsh.mjs` 步骤3首行新增 `run('corepack pnpm run build:native-system', dshRoot)`（--host-addon-only 仅产当前 host glibc .node，无需 musl-gcc；Windows exit 0 跳过）。
+- 验证：清空 linux-arm64/bin 后单跑该命令从无到有产出 aarch64 glibc system.node（CMD_EXIT=0）；重打包重装后 L4–L7 全 PASS。
+- 审查：0 Critical / 0 Important；详见 `logs/20261115-1/TEST_REPORT-第三轮-arm64真机端到端.md`。
