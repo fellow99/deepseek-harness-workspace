@@ -83,6 +83,15 @@
   - strace 机制铁证：runner execve argv0=随包 node 且 =0，启动链零 Electron 重入（修复前为 Electron 路径段错误）。
 - 备注（YAGNI，本次不扩范围）：ptc-runtime-node `launch.ts:28` 同源硬编码 process.execPath，但 desktop standard preset 默认 `tool-executor-ptc` disabled、strace 中 ptc 特征 0 次，默认形态不可达；如未来启用 ptc preset 需同源修复。
 
+## v0.2.2 tag 全量回移与正式发布触发（2026-11-16，方案②，用户批准）
+- [x] T14a 推送 main：父工程 c159757、hos 7791116、ark 7773f54、android c1dbfb8、website 04c0850 全部 fast-forward（desktop 6f45d3f 已同步）；6 仓库 HEAD==origin/main。
+- [x] T14b v0.2.2 tag（均 lightweight）force 回移到各自最新 HEAD 并 force push，远端 tag 与 HEAD 逐仓校验完全一致：父 c159757 / desktop 6f45d3f / hos 7791116 / ark 7773f54 / android c1dbfb8 / website 04c0850。
+- [x] T14c 发布工作流触发确认：dsh-desktop Release run **43815119242**（push v* tag → 四平台 build + softprops 自动创建首个公开正式 v0.2.2 Release，非 draft/prerelease）；dsh-desktop-android android-build run **43815173511**（云构建 release 签名 APK + gh release 重建现有 v0.2.2）。
+- 风险备注（用户已接受）：tag push 即正式发布，与早期“只产 artifact”约束不同；本次按用户明确授权的方案②执行。hos/ark/website/父工程无 tag 触发型发布 workflow，仅移 tag。
+- [x] T14d 发布结果验收（均 success）：
+  - dsh-desktop Release run **43815119242**（headSha=6f45d3f）：四平台 build + release 全绿，创建正式 **v0.2.2 Latest Release**（非 draft/prerelease，published 2026-11-16T07:04Z），11 个全平台资产（exe/nupkg/2×deb/2×rpm/dmg/4×zip）；x64 日志证实含 dsh-subprocess-electron-node.patch 与 linux-x64 system.node。
+  - dsh-desktop-android run **43815173511**：release 签名 APK 云构建成功，重建 v0.2.2 Release（published 2026-11-16T06:21Z，APK 226229255 B）。
+
 ## 待用户次日裁决
 1. android / ark / hos 真机安装与功能测试（hdc/adb 设备状态）。
 2. HOS engines 风险（Node 22.17 < 24.9）如果运行时出现异常的处理口径。
