@@ -115,3 +115,32 @@
 - 根因：GitHub 托管 ARM64 runner 标准 label 是 `ubuntu-24.04-arm`（无 `-arm64` 后缀）；对照同账号 pi-desktop run 43714572324（用正确 label，arm64 零排队、6.5 分钟编译完成）定位。
 - 修复：ci.yml + release.yml 的 matrix.os 改为 `ubuntu-24.04-arm`；artifact 名 `dist-ubuntu-arm64` 与 label 解耦、保持不变。
 - 物理下载解包核验：非必需（job 日志已为源头铁证）；1GB artifact 经本机直连仅 ~65KB/s，已停止下载。
+
+## 十、Linux/macOS 子进程 runner 缺陷修复验收（2026-11-16，run 43798948393，head 6f45d3f）
+
+### 缺陷（Debian x64 真机系统排查定位，四阶段调试闭环）
+- 现象：打包态 fs 读写正常，但 Bash/ripgrep/Grep/Glob/PTY 类子进程工具全失败，报 `subprocess scope exited before its bootstrap consumed the launch request`（linux-scope.ts:277 LinuxScopeNotStartedError），并请求 danger-full-access 提权。
+- 根因：Electron 打包态 `RunAsNode fuse=false`（forge.config.ts:93），而 `spawnRunnerInvocation()`（runner-launch.ts）硬编码 `process.execPath`（Electron 二进制）重入跑 runner；RunAsNode 被禁 → runner 段错误(139)/零输出，未消费 launch-request。strace 铁证：修复前 runner execve argv0 是 Electron 二进制。Windows 早有 `DSH_SANDBOX_NODE_EXECUTABLE` 兜底但仅 win32 分支，Linux/macOS 无等价处理。
+
+### 修复（方案 A，与 Windows 同构，提交 6f45d3f）
+1. `src/main/host.ts`：`DSH_SANDBOX_NODE_EXECUTABLE` 去掉 win32 限定，三平台指向随包真实 Node（POSIX `runtime/node/bin/node`、win `runtime/node/node.exe`），existsSync 守卫；Windows 解析路径与旧逻辑完全一致（零回归）。
+2. 新补丁 `dsh-subprocess-electron-node.patch`：`spawnRunnerInvocation` 在 Electron 环境（`'electron' in process.versions`）优先读该 env、缺失回退 execPath，runner entry 契约不变。
+3. `scripts/build-dsh.mjs`：注册第 6 个补丁。
+
+### 验收用例
+
+| ID | 用例 | 预期 | 实测 |
+|---|---|---|---|
+| D1 | 补丁幂等 | 干净基线可 apply、重复跑 reverse-check 跳过 | ✅ git apply --check / --reverse --check 均通过 |
+| D2 | 逻辑分支 | Electron+覆盖/无覆盖回退/普通 node 三场景 | ✅ tsx 三场景全 PASS；spawn-runner.spec 36 passed（2 失败为 Win 非管理员 symlink EPERM，与改动无关） |
+| D3 | 安全 | DSH_ 变量不泄漏子进程 envp；无 as any/@ts-ignore/空 catch | ✅ 仅主进程 argv 解析，scrubbedParentEnv 剔除 DSH_ 前缀 |
+| D4 | CI 四平台 | windows/x64/macos/arm64 全 success | ✅ run 43798948393 4/4 全绿；x64 日志 6 补丁全 apply、产 linux-x64 system.node |
+| D5 | 产物含修复 | deb 内 runner-launch 含 DSH_SANDBOX_NODE_EXECUTABLE | ✅ runner-launch-DTSKa8a8.js 命中；随包 node v24.11.1 |
+| D6 | Bash 工具 | uname -m 返回架构、Exit 0、无 scope 错误 | ✅ stdout x86_64 + BASH_MARKER_5，Exit code 0，scope错误=false |
+| D7 | Grep/ripgrep 工具 | 专用 Grep 工具调用成功、无 danger 提权 | ✅ Agent 调 Grep·capability 成功，danger提权=false，PAGE_ERRORS=0 |
+| D8 | 机制铁证 | runner execve argv0=随包 node、零 Electron 重入 | ✅ strace：argv0=runtime/node/bin/node 且 =0，无 dsh-desktop 二进制重入 |
+
+- 新 x64 artifact：id 14195708669，1066497194 B，SHA256 a8906304…298d，zip 完整性 OK；8 连接并行 4 分钟下载（签名 URL 直连取、blob 走代理 HTTP/1.1）。
+- 截图：`logs/debian-ui-test/debian-subprocess-fix.png`。
+- 遗留（YAGNI 本次不处理）：ptc-runtime-node launch.ts:28 同源硬编码，但 standard preset 默认 ptc disabled、默认形态不可达；如启用 ptc preset 需同源修复。
+

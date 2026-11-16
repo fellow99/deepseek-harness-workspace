@@ -69,8 +69,19 @@
 - [x] T8 修复提交并 push：3160b12（flock）+ 93c1968（label）；CI run 43716608667 四 job 全 success，arm64 日志证实 `build:native-system` 产出 `linux-arm64/bin/glibc/system.node` 并随 dist-ubuntu-arm64 上传（SHA256 2f94ca58…fefc7）
 - [x] T11 修复 arm64 runner label：`ubuntu-24.04-arm-arm64`（无此托管 runner，永久 queued 6h40m）→ 标准 label `ubuntu-24.04-arm`（ci.yml + release.yml，提交 93c1968）；对照 pi-desktop 已验证范本，修复后 arm64 秒调度、零排队
 - [x] T12 CI 全绿验收：run 43716608667 windows/ubuntu-x64/macos/ubuntu-arm64 均 success；物理下载解包核验非必需（job 日志已是源头铁证），1GB artifact 下载过慢（~65KB/s）已停止
-- [ ] T9 Debian 12 x64（192.168.0.134）装 Xvfb + 复用 Playwright 套件跑相同四项
+- [ ] T9 Debian 12 x64（192.168.0.134）装 Xvfb + 复用 Playwright 套件跑相同四项（进行中：环境/CI 产物/四项已 PASS，子进程能力暴露 T13 缺陷）
 - [ ] T10 Android 真机深度 GUI 自动化（当前仅启动级 DSH_READY/loopback 证据）
+
+## Linux/macOS 子进程 runner 缺陷修复（2026-11-16，Debian x64 真机发现）
+- [x] T13a 根因定位（systematic-debugging，strace 铁证）：Electron 打包态 `RunAsNode fuse=false`，`spawnRunnerInvocation()` 仍用 `process.execPath`（Electron 二进制）重入跑 runner，RunAsNode 被禁 → runner 段错误（139）/零输出，未消费 launch-request → `LinuxScopeNotStartedError`；所有子进程类工具（tool-bash、tool-fs-search/ripgrep、glob、PTY）失败，fs 读写不受影响（不走 scope）。Windows 早有 `DSH_SANDBOX_NODE_EXECUTABLE` 兜底但仅 win32 分支，Linux/macOS 无等价处理。
+- [x] T13b 修复（方案 A，用户批准）：① `src/main/host.ts` 把 `DSH_SANDBOX_NODE_EXECUTABLE` 设置去掉 win32 限定，三平台指向随包真实 Node（`runtime/node/bin/node`，win 为 `node.exe`），`existsSync` 守卫；② 新增 dsh 补丁 `dsh-subprocess-electron-node.patch`：`subprocess-local/runner-launch.ts` 的 `spawnRunnerInvocation` 在 Electron 环境（`'electron' in process.versions`）优先读该 env、缺失回退 execPath，runner entry 契约不变；③ build-dsh.mjs 注册补丁（第 6 个）。
+- [x] T13c 验证：补丁干净基线可 apply 且幂等（reverse-check）；tsx 三场景（Electron+覆盖 / Electron 无覆盖回退 / 普通 node 不受影响）全 PASS；spawn-runner.spec.ts 36 passed（2 失败为 Windows 非管理员 symlink EPERM，与本改动无关）；无 as any/@ts-ignore/空 catch；DSH_ 前缀变量经 scrubbedParentEnv 不泄漏子进程 envp，仅主进程 argv 解析。
+- [x] T13d 重新构建 dsh-desktop + CI 全绿，并在 Debian x64 真机复测 bash/ripgrep 子进程能力闭环。
+  - 提交 `6f45d3f`（3 文件 +42/-5）；CI run **43798948393** 四平台全 success（windows/ubuntu-x64/macos/ubuntu-arm64），x64 日志证实 6 补丁全 apply（含新 dsh-subprocess-electron-node.patch）、`build:native-system` 产 linux-x64 system.node。
+  - 新 x64 artifact id 14195708669（1066497194B，SHA256 a8906304…298d），8 连接并行 4 分钟下载；deb 静态核验产物 `runner-launch-DTSKa8a8.js` 含 DSH_SANDBOX_NODE_EXECUTABLE、随包 node v24.11.1。
+  - 升级安装后 app 日志 `[dsh-desktop] 子进程 runner Node → …/runtime/node/bin/node`；Playwright 回归：Bash 工具 `uname -m`→x86_64、`BASH_MARKER_5`、Exit 0；Grep 专用工具（非 shell grep）调用成功；两项 scope错误=false、danger提权=false、PAGE_ERRORS=0 → **SUBPROCESS_REGRESSION_PASS**。
+  - strace 机制铁证：runner execve argv0=随包 node 且 =0，启动链零 Electron 重入（修复前为 Electron 路径段错误）。
+- 备注（YAGNI，本次不扩范围）：ptc-runtime-node `launch.ts:28` 同源硬编码 process.execPath，但 desktop standard preset 默认 `tool-executor-ptc` disabled、strace 中 ptc 特征 0 次，默认形态不可达；如未来启用 ptc preset 需同源修复。
 
 ## 待用户次日裁决
 1. android / ark / hos 真机安装与功能测试（hdc/adb 设备状态）。
