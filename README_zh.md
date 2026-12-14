@@ -89,11 +89,11 @@ deepseek-harness-workspace/            # 本仓库 —— submodule 容器
 
 | 工程 | 版本 | 对应 dsh 版本 |
 |---|---|---|
-| `dsh-desktop` | **0.3.0** | `dsh-v0.3.0-rc.1` |
-| `dsh-desktop-hos` | **0.3.0** | `dsh-v0.3.0-rc.1` |
-| `dsh-desktop-ark` | **0.3.0**（已构建；真机验证待做） | `dsh-v0.3.0-rc.1` |
-| `dsh-desktop-android` | **0.3.0**（已构建；0.3.0 真机验证进行中） | `dsh-v0.3.0-rc.1` |
-| `deepseek-harness`（submodule 固定版本） | — | `dsh-v0.3.0-rc.1` |
+| `dsh-desktop` | **0.3.0** | `dsh-v0.3.0-rc.2` |
+| `dsh-desktop-hos` | **0.3.0** | `dsh-v0.3.0-rc.2` |
+| `dsh-desktop-ark` | **0.3.0**（已构建；真机验证待做） | `dsh-v0.3.0-rc.2` |
+| `dsh-desktop-android` | **0.3.0**（已构建；0.3.0 真机验证进行中） | `dsh-v0.3.0-rc.2` |
+| `deepseek-harness`（submodule 固定版本） | — | `dsh-v0.3.0-rc.2` |
 
 各封装工程按自身固定的上游 dsh tag，构建脚本据此选择对应的 `patches/<dsh-tag>/`。任一工程升级时，
 请同步更新本表与各产品 README。
@@ -114,7 +114,7 @@ deepseek-harness-workspace/            # 本仓库 —— submodule 容器
 | 运行时 | Electron 43（随包） | Electron 37 on HarmonyOS（`harmonypc-electron`） | 系统 ArkWeb + Node v26.13.0（`@fellow99/node-runtime`，ohpm） | 系统 WebView + Node v26.13.0 small-icu（sha256 锁定 `libnode.so`） |
 | Web 服务器绑定 | `127.0.0.1:<随机端口>` | `0.0.0.0:<随机端口>` + 局域网 IP + `Host`/`Origin` 改写（HarmonyOS 回环网络隔离） | `127.0.0.1:<随机端口>`（同源回环） | `127.0.0.1:<随机端口>` + 一次性 `?token=` |
 | dsh 补丁 | 3 个（禁用 HMR · 禁用原生目录选择器 · 关闭欢迎提示） | 13 个（flock 与硬链接回退 · `ctx.fs` remove / writeBytes / chmod · 追加可写根 · 附件 fsync · 品牌改写） | 0 个（profile/bundle + seam 插件 + 受审计垫片） | 0 个（profile/bundle + seam 插件 + 物化期补丁 + 受审计垫片） |
-| 状态 | v0.3.0 —— 打包可用；托盘 / 通知 / 剪贴板 / 窗口状态 | v0.3.0 —— 已构建（HAP 0.3.0/1200，dsh rc.1）；真机复验待做 | v0.3.0 —— 已构建（HAP 0.3.0/300，dsh rc.1）；0.2.1 已在 HarmonyOS 6.1.0.135（API 24）真机验证 | v0.3.0 —— 已构建（APK 0.3.0/300，dsh rc.1）；0.3.0 真机验证进行中 |
+| 状态 | v0.3.0 —— 打包可用；托盘 / 通知 / 剪贴板 / 窗口状态 | v0.3.0 —— 已构建（HAP 0.3.0/1200，dsh rc.2）；真机复验待做 | v0.3.0 —— 已构建（HAP 0.3.0/300，dsh rc.2）；0.2.1 已在 HarmonyOS 6.1.0.135（API 24）真机验证 | v0.3.0 —— 已构建（APK 0.3.0/300，dsh rc.2）；0.3.0 真机验证进行中 |
 
 ## 能力对照清单
 
