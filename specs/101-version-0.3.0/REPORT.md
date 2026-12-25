@@ -9,7 +9,7 @@
 | deepseek-harness | — | `dsh-v0.3.0-rc.5`（42235f1263，Branch_dsh-v0.3.0-rc.5） | — | 上游 tag | 各壳构建与载荷验证通过 |
 | dsh-desktop | 0.3.0 | `dsh-v0.3.0-rc.5` | 1.88.11 / v1.88.11 | `a9f6dc8` | Windows x64 打包目录（exe 0.3.0 / dsh rc.5 / CUA helper 已随包） |
 | dsh-desktop-hos | 0.3.0 / 1200 | `dsh-v0.3.0-rc.5` | 1.88.11 | `d4e89aa` | 签名 HAP 433.1 MB（debug 签名，本地 AppScope/app.json5 适配不提交） |
-| dsh-desktop-ark | 0.3.0 / 300 | `dsh-v0.3.0-rc.5` | 1.88.11 | `5288571` | HAP 106.1 MB（无本地签名材料，unsigned） |
+| dsh-desktop-ark | 0.3.0 / 300 | `dsh-v0.3.0-rc.5` | 1.88.11 | `3766eea` | HAP 106.1 MB（无本地签名材料，unsigned） |
 | dsh-desktop-android | 0.3.0 / 300 | `dsh-v0.3.0-rc.5` | 1.88.11 | `f660ddc` | full-release APK 184.3 MB（0.3.0 / 300） |
 | dsh-desktop-website | — | — | — | `03ef5f0` | 两页与 README 版本串 rc.5；Android 状态一致性修正 |
 | 父工程 | — | `dsh-v0.3.0-rc.5` | pin `b18dda7`（v1.88.11+1 CI 提交） | 本轮父工程提交（见 `git log` 最新 `build(release)` 提交） | README ×2 + 子模块指针 + specs 入库 |
