@@ -47,7 +47,16 @@
 - ⏸ **ARK 真机 RC5 阻塞**：设备上已有旧 0.3.0（dsh 0.2.2）签名应用；本轮新构建的 HAP 为 unsigned（本机无 ARK 签名材料，且 HOS 签名口令不适用于 ARK p12），`hdc app install` 报 `no signature file`。需 ARK 签名材料或已签名的 RC5 HAP 后才能上机复验。Debian/Ubuntu/安卓仍按用户要求暂缓。
 - ✅ 安全：仓库/文档/提交零 API KEY 与签名凭据；测试截图与临时下载已清理。
 
-## 六、遗留/说明
+## 六、CI 结果（tag/push 触发）
+
+- dsh-desktop：CI 与 Release 全部通过（Windows/Linux/arm64/macOS 四构建）；过程中修复两处 `fetch-runtime.mjs` CI 问题（Windows `Expand-Archive` 失败改 .NET ZipFile；macOS tar 误加 `--force-local`）。最终提交 `8b5873d`，tag `v0.3.0` 已指向该提交。
+- dsh-desktop-hos：Build HAP（unsigned）main/tag 均成功。
+- dsh-desktop-ark：Build HAP（unsigned）main/tag 均成功。
+- dsh-desktop-android：android-build tag 成功。
+- dsh-desktop-website：GitHub Pages 部署成功。
+- 父工程/DMarket：父工程 main 与 tag 已推送；dsh-market 远端 tag `v1.88.11` 已存在（本账号无写权限，未改动上游仓库）。
+
+## 七、遗留/说明
 
 1. ARK 本机无 `signing.debug.local.json` 且无可用口令，产出 **unsigned HAP**；装机需本地签名。
 2. HOS `AppScope/app.json5` 本地签名适配（bundleName=top.fellow99.dsh.DshDesktop）保持未提交；已提交仓库值为 `top.fellow99.dsh.DshDesktopHos`（沿用前轮决策，最终统一待用户定）。
