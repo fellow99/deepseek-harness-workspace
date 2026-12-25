@@ -1,6 +1,6 @@
 # 101-version-0.3.0（rc.5 轮）执行成果报告
 
-> 生成：2026-12-25 ｜ 流程：specs-based-devflow 连续模式 ｜ 状态：**主流程完成；远端/真机测试按用户要求暂缓**
+> 生成：2026-12-25 ｜ 流程：specs-based-devflow 连续模式 ｜ 状态：**主流程完成；HOS 真机复验通过；ARK 真机 RC5 因签名材料缺失暂缓**
 
 ## 一、交付总览
 
@@ -40,10 +40,11 @@
 - 首审：1 Critical + 2 Important + 4 Minor（With fixes）。
 - 处理：C-1 CUA helper 可复现化（新增 stage-cua-windows.mjs 并纳入 build-dsh）；I-1 desktop README market clone ref/徽标/补丁数更新；I-2 HOS/ARK/Android AGENTS 版本与补丁数更新；Minor：desktop 英文/中文 README + package-lock 版本同步、website Android 验证状态对齐、spec/plan/tasks/REPORT/test 文档收尾、dsh-market pin 记录说明。复审发现的剩余中文 README 陈旧版本串、助手中断清理/版本戳/超时等也已修复；复审第二轮结论无 Critical/Important 遗留（详见 logs/20261225-1/REVIEW_REPORT.md）。
 
-## 五、测试结果（详见 logs/20261225-1/TEST_REPORT.md）
+## 五、测试结果（详见 logs/20261225-1/TEST_REPORT.md 与 logs/20261225-1/TEST_REPORT-HOS真机-rc5.md）
 
 - ✅ **Windows x64 本机**：API KEY 界面设置（零落盘）、新建工作区（browse 选择 `dsh-func-test-0.3.0-rc5`）、对话「介绍一下你自己」、图片分析（红圆/绿方/蓝三角准确识别）；端侧能力自检：文件创建/读取/列目录/删除、grep 搜索、shell（node v24.11.1 / git 2.53.0）全部通过。
-- ⏸ **暂缓（用户明确）**：Debian 12 x64、Ubuntu 22.04.5 arm64、安卓真机、鸿蒙真机。
+- ✅ **HOS 真机（3QC0226526001227，2026-12-25）**：安装 0.3.0/1200 签名 HAP，清理旧 dsh-dist 后启动载荷为 **dsh 0.3.0-rc.5**；API KEY 设置、新建工作区 `dsh-func-test-0.3.0-rc5`、对话、图片分析、端侧能力自检（文件创建/读取/列目录/删除、grep、shell node v24.13.0）全部通过。
+- ⏸ **ARK 真机 RC5 阻塞**：设备上已有旧 0.3.0（dsh 0.2.2）签名应用；本轮新构建的 HAP 为 unsigned（本机无 ARK 签名材料，且 HOS 签名口令不适用于 ARK p12），`hdc app install` 报 `no signature file`。需 ARK 签名材料或已签名的 RC5 HAP 后才能上机复验。Debian/Ubuntu/安卓仍按用户要求暂缓。
 - ✅ 安全：仓库/文档/提交零 API KEY 与签名凭据；测试截图与临时下载已清理。
 
 ## 六、遗留/说明
