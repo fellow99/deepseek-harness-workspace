@@ -115,7 +115,7 @@ build script. When any wrapper advances, update this table together with the pro
 | Runtime | Electron 43 (bundled) | Electron 37 on HarmonyOS (`harmonypc-electron`) | System ArkWeb + Node v26.13.0 (`@fellow99/node-runtime`, ohpm) | System WebView + Node v26.13.0 small-icu (sha256-locked `libnode.so`) |
 | Webserver binding | `127.0.0.1:<free port>` | `0.0.0.0:<free port>` + LAN IP with `Host`/`Origin` rewrite (HarmonyOS loopback isolation) | `127.0.0.1:<free port>` (same-origin loopback) | `127.0.0.1:<free port>` + one-time `?token=` |
 | dsh patches | 6 (HMR off · native picker off · welcome notice off · Electron subprocess/sandbox node bridges) | 10 (allow all interfaces · flock/hardlink/rename · `ctx.fs` primitives · extra writable roots · attachment fsync · rebrand) | 0 (profile/bundle + seam plugins + audited shims) | 0 (profile/bundle + seam plugins + materialize-time patches + audited shims) |
-| Status | v0.3.0 — packaging works; tray / notifications / clipboard / window state | v0.3.0 — built (HAP 0.3.0/1200, dsh rc.5); on-device re-verification pending | v0.3.0 — built (HAP 0.3.0/300, dsh rc.5); 0.2.1 device-verified on HarmonyOS 6.1.0.135 (API 24) | v0.3.0 — built (APK 0.3.0/300, dsh rc.5); 0.3.0 on-device verification deferred |
+| Status | v0.3.0 — packaging works; tray / notifications / clipboard / window state | v0.3.0 — built, signed and re-verified on device (HAP 0.3.0/1200; dsh rc.5; basic flows passed) | v0.3.0 — built (HAP 0.3.0/300, dsh rc.5); 0.2.1 device-verified on HarmonyOS 6.1.0.135 (API 24) | v0.3.0 — built (APK 0.3.0/300, dsh rc.5); 0.3.0 on-device verification deferred |
 
 ## Capability matrix
 

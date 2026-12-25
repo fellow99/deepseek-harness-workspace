@@ -114,7 +114,7 @@ deepseek-harness-workspace/            # 本仓库 —— submodule 容器
 | 运行时 | Electron 43（随包） | Electron 37 on HarmonyOS（`harmonypc-electron`） | 系统 ArkWeb + Node v26.13.0（`@fellow99/node-runtime`，ohpm） | 系统 WebView + Node v26.13.0 small-icu（sha256 锁定 `libnode.so`） |
 | Web 服务器绑定 | `127.0.0.1:<随机端口>` | `0.0.0.0:<随机端口>` + 局域网 IP + `Host`/`Origin` 改写（HarmonyOS 回环网络隔离） | `127.0.0.1:<随机端口>`（同源回环） | `127.0.0.1:<随机端口>` + 一次性 `?token=` |
 | dsh 补丁 | 6 个（禁用 HMR · 禁用原生目录选择器 · 关闭欢迎提示 · Electron 子进程/沙箱子进程节点桥） | 10 个（全网卡监听 · flock/硬链接/重命名 · `ctx.fs` 原语 · 追加可写根 · 附件 fsync · 品牌改写） | 0 个（profile/bundle + seam 插件 + 受审计垫片） | 0 个（profile/bundle + seam 插件 + 物化期补丁 + 受审计垫片） |
-| 状态 | v0.3.0 —— 打包可用；托盘 / 通知 / 剪贴板 / 窗口状态 | v0.3.0 —— 已构建（HAP 0.3.0/1200，dsh rc.5）；真机复验待做 | v0.3.0 —— 已构建（HAP 0.3.0/300，dsh rc.5）；0.2.1 已在 HarmonyOS 6.1.0.135（API 24）真机验证 | v0.3.0 —— 已构建（APK 0.3.0/300，dsh rc.5）；0.3.0 真机验证暂缓 |
+| 状态 | v0.3.0 —— 打包可用；托盘 / 通知 / 剪贴板 / 窗口状态 | v0.3.0 —— 已构建、签名并完成真机复验（HAP 0.3.0/1200，dsh rc.5；基本功能通过） | v0.3.0 —— 已构建（HAP 0.3.0/300，dsh rc.5）；0.2.1 已在 HarmonyOS 6.1.0.135（API 24）真机验证 | v0.3.0 —— 已构建（APK 0.3.0/300，dsh rc.5）；0.3.0 真机验证暂缓 |
 
 ## 能力对照清单
 
