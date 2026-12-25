@@ -44,7 +44,7 @@
 ## website 与父工程
 - [x] W1 dsh-desktop-website README/两页版本串 rc.5 → 提交 → 重打 tag v0.3.0
 - [x] PARENT README.md/README_zh.md 版本信息更新；子模块指针 + 收尾提交
-- [ ] PARENT-TAG 重打 v0.3.0
+- [x] PARENT-TAG 重打 v0.3.0
 
 ## CI 更新
 - [x] CI1 dsh-desktop ci.yml/release.yml → rc.5

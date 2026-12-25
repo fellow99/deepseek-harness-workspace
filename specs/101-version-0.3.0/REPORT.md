@@ -7,12 +7,12 @@
 | 工程 | 版本 | dsh 基线 | market | tag v0.3.0 | 产物 |
 |---|---|---|---|---|---|
 | deepseek-harness | — | `dsh-v0.3.0-rc.5`（42235f1263，Branch_dsh-v0.3.0-rc.5） | — | 上游 tag | 各壳构建与载荷验证通过 |
-| dsh-desktop | 0.3.0 | `dsh-v0.3.0-rc.5` | 1.88.11 / v1.88.11 | `aca788c` | Windows x64 打包目录（exe 0.3.0 / dsh rc.5 / CUA helper 已随包） |
-| dsh-desktop-hos | 0.3.0 / 1200 | `dsh-v0.3.0-rc.5` | 1.88.11 | `adc58aa` | 签名 HAP 433.1 MB（debug 签名，本地 AppScope/app.json5 适配不提交） |
-| dsh-desktop-ark | 0.3.0 / 300 | `dsh-v0.3.0-rc.5` | 1.88.11 | `7989e8e` | HAP 106.1 MB（无本地签名材料，unsigned） |
+| dsh-desktop | 0.3.0 | `dsh-v0.3.0-rc.5` | 1.88.11 / v1.88.11 | `a9f6dc8` | Windows x64 打包目录（exe 0.3.0 / dsh rc.5 / CUA helper 已随包） |
+| dsh-desktop-hos | 0.3.0 / 1200 | `dsh-v0.3.0-rc.5` | 1.88.11 | `3240a63` | 签名 HAP 433.1 MB（debug 签名，本地 AppScope/app.json5 适配不提交） |
+| dsh-desktop-ark | 0.3.0 / 300 | `dsh-v0.3.0-rc.5` | 1.88.11 | `5288571` | HAP 106.1 MB（无本地签名材料，unsigned） |
 | dsh-desktop-android | 0.3.0 / 300 | `dsh-v0.3.0-rc.5` | 1.88.11 | `f660ddc` | full-release APK 184.3 MB（0.3.0 / 300） |
-| dsh-desktop-website | — | — | — | `81619b3` | 两页与 README 版本串 rc.5；Android 状态一致性修正 |
-| 父工程 | — | `dsh-v0.3.0-rc.5` | pin `b18dda7`（v1.88.11+1 CI 提交） | 本轮父工程提交 | README ×2 + 子模块指针 + specs 入库 |
+| dsh-desktop-website | — | — | — | `03ef5f0` | 两页与 README 版本串 rc.5；Android 状态一致性修正 |
+| 父工程 | — | `dsh-v0.3.0-rc.5` | pin `b18dda7`（v1.88.11+1 CI 提交） | 本轮父工程提交（见 `git log` 最新 `build(release)` 提交） | README ×2 + 子模块指针 + specs 入库 |
 
 - 旧本地 tag `v0.3.0` 在更新前已全部删除，完成提交后在新提交重打。
 - 所有提交均未 push（需求未要求推送）。
@@ -38,7 +38,7 @@
 ## 四、代码审查（requesting / receiving code review）
 
 - 首审：1 Critical + 2 Important + 4 Minor（With fixes）。
-- 处理：C-1 CUA helper 可复现化（新增 stage-cua-windows.mjs 并纳入 build-dsh）；I-1 desktop README market clone ref → v1.88.11；I-2 HOS/ARK/Android AGENTS 版本与补丁数更新；Minor：desktop README badge/补丁数、website Android 验证状态、spec/plan/tasks/REPORT/test 文档收尾、dsh-market pin 记录说明。全部已修复并复审通过。
+- 处理：C-1 CUA helper 可复现化（新增 stage-cua-windows.mjs 并纳入 build-dsh）；I-1 desktop README market clone ref/徽标/补丁数更新；I-2 HOS/ARK/Android AGENTS 版本与补丁数更新；Minor：desktop 英文/中文 README + package-lock 版本同步、website Android 验证状态对齐、spec/plan/tasks/REPORT/test 文档收尾、dsh-market pin 记录说明。复审发现的剩余中文 README 陈旧版本串、助手中断清理/版本戳/超时等也已修复；复审第二轮结论无 Critical/Important 遗留（详见 logs/20261225-1/REVIEW_REPORT.md）。
 
 ## 五、测试结果（详见 logs/20261225-1/TEST_REPORT.md）
 
