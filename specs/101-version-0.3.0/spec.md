@@ -2,8 +2,8 @@
 
 > **需求编号**：101-version-0.3.0
 > **需求名称**：版本更新：0.3.0
-> **日期**：2026-12-13（首版，基线 rc.1）；**2026-12-15 修订：基线升级为 `dsh-v0.3.0-rc.2`**
-> **分支**：不改动（各壳工程回移 tag 除外；deepseek-harness 已由用户手工创建 `Branch_dsh-v0.3.0-rc.2`）
+> **日期**：2026-12-13（首版，基线 rc.1）；2026-12-15 修订：基线 `dsh-v0.3.0-rc.2`；**2026-12-25 修订：基线升级为 `dsh-v0.3.0-rc.5`**
+> **分支**：不改动（各壳工程回移 tag 除外；deepseek-harness 已由用户手工创建 `Branch_dsh-v0.3.0-rc.5`）
 
 ## 1. 背景
 
@@ -25,6 +25,22 @@ deepseek-harness 上游自 `dsh-v0.2.1-rc.3` 之后连续发布：
 - 体验优化若干（会话面板、终端、搜索、性能等）
 - 修复若干（ACP 诊断、LiveShare、配置保存、Windows 更新等）
 - **Node.js 引擎要求提升为 `^24.22.3 || >=26.13.1`**（v0.2.3-alpha.2 起；exec-host 实验 daemon 硬编码 24.22.3）
+
+## 2. 冲突评估（rc.5 增量复核，2026-12-25）
+
+### C5 rc.2 → rc.5 变更 vs 各壳补丁/垫片位点交集
+
+- 上游范围：`dsh-v0.3.0-rc.2..dsh-v0.3.0-rc.5` 共 109 提交 / 742 文件（含 docs/snapshots）；剔除文档/测试/快照后实质变更如下：
+  - **rc.3**：Computer Use（CUA）插件默认启用（`cua/src/index.ts` `enabled` 默认 false→true、`offerSkill` 默认 true），CUA 预览虚拟指针与 macOS/Windows CUA 修复；Chat 模式限定 web_search/web_fetch（`chat.patch.yml` 新增 `working-directory-context`、`tool-registry-native` 行，web-app 依赖新增 `@deepseek-ai/dsh-working-directory-context`）；user-questions/approval 超时交互；vendor 版本维护。
+  - **rc.4**：Bash 工具执行时接受省略 `description`（模型 schema 仍必填）。
+  - **rc.5**：pwsh 工具执行时接受省略 `description`，改进前台命令超时转后台的状态显示。
+- **desktop 6 个补丁目标文件**在 rc.2→rc.5 **零变更** → 复制 `patches/dsh-v0.3.0-rc.2/` → `patches/dsh-v0.3.0-rc.5/`，无需重锚。
+- **hos 10 个补丁目标文件**唯一交集为根 `package.json`，仅 version 串 rc.2→rc.5，`postinstall` 行上下文未变 → 复制补丁目录，无需重锚。
+- **ark/android 零源码补丁**：垫片/物化期补丁目标包（`fs-local`/`fs-sandbox`/`plugin-manager`/`attachment-local`/`node-pty`）源文件在 rc.2→rc.5 仅 package.json 版本串或零变更 → 构建期锚点断言兜底验证。
+- **CUA 默认启用平台门**（已核对源码）：`cua.patch.yml` 中 `ui-cua` 行 `disabled: process.platform !== 'darwin' && process.platform !== 'win32'`；`cuaEnabled` 仅由 `ui-cua` 提供，`runtime-group` 在无 `cuaEnabled` 时过滤所有 inject 该服务的行。android/ark/hos 的非 darwin/win32 平台不挂载 CUA，无冲突；desktop Windows 按上游默认启用 CUA。
+- **Node engines 要求**：rc.2→rc.5 未变化（`^24.22.3 || >=26.13.1`），维持 rc.1 轮决策（维持现状，实测）。
+- **HOS preset 行补丁**（collect-dsh 按行 id 禁用/补齐）与 `src-main/main.js` 运行期行表不依赖 rc.3 新增行，`chat.patch.yml` 新行在 HOS 上保留（`tool-registry-native` 依赖已随 web-app dependencies 物化）。
+- **结论：无破坏性冲突，无需上报阻断；补丁零重锚。**
 
 ## 2. 冲突评估（rc.2 增量复核，2026-12-15）
 
@@ -74,7 +90,7 @@ deepseek-harness 上游自 `dsh-v0.2.1-rc.3` 之后连续发布：
 
 | 工程 | 动作 |
 |---|---|
-| deepseek-harness | 确认 `Branch_dsh-v0.3.0-rc.2`（tag 已存在）状态，无需改动代码 |
+| deepseek-harness | 确认 `Branch_dsh-v0.3.0-rc.5`（tag 已存在）状态，无需改动代码 |
 | dsh-desktop | 清理 → **补丁必要性分析**（必要则重锚 / 无必要则删除）→ build-dsh.mjs pin → 构建 → 版本 0.3.0 → tag v0.3.0 |
 | dsh-desktop-hos | 清理 → **补丁必要性分析**（必要则重锚 / 无必要则删除）→ build-dsh.mjs pin → 依赖恢复 → collect-dsh → HAP 构建 → 版本 0.3.0 → tag v0.3.0 |
 | dsh-desktop-ark | 清理 → pin 更新（verify-upstream/assemble-payload）→ assemble-payload → package-payload → HAP 构建 → 版本 0.3.0 → tag v0.3.0 |
@@ -91,7 +107,7 @@ deepseek-harness 上游自 `dsh-v0.2.1-rc.3` 之后连续发布：
 
 ## 5. 验收标准
 
-- 四个壳应用版本均为 0.3.0，dsh 基线均为 `dsh-v0.3.0-rc.2`。
+- 四个壳应用版本均为 0.3.0，dsh 基线均为 `dsh-v0.3.0-rc.5`。
 - 各壳构建产物可产出（Electron 安装包 / HAP / APK），版本元数据正确。
 - 基本功能四项通过：API KEY 设置、创建工作区、对话、图片分析（Windows x64 / Debian x64 / Ubuntu arm64 / 安卓真机）。
 - 端侧环境能力按 `docs/能力对照清单.md` 矩阵测试。

@@ -7,7 +7,7 @@
 | # | 用例 | 步骤 | 预期 | 环境 |
 |---|---|---|---|---|
 | A1 | API KEY 设置 | 设置 → 模型 → 填入 DeepSeek API KEY（环境变量注入，不落盘） | 保存成功；对话可用 | 全部 |
-| A2 | 创建工作区 | 新建工作区（沙箱内测试目录，如 `dsh-func-test-0.3.0`） | 工作区创建成功、会话可发起 | 全部 |
+| A2 | 创建工作区 | 新建工作区（沙箱内测试目录，如 `dsh-func-test-0.3.0-rc5`） | 工作区创建成功、会话可发起 | 全部 |
 | A3 | 对话 | 发送"介绍一下你自己" | DeepSeek 模型真实应答，无报错 | 全部 |
 | A4 | 图片分析 | 上传测试图（红圆/绿正方形/蓝三角）发起分析 | 多模态识别正确 | Windows / Debian / arm64 / 安卓 |
 
@@ -16,7 +16,7 @@
 | # | 用例 | 步骤 | 预期 | 环境 |
 |---|---|---|---|---|
 | B1 | 应用版本 | 安装包/APK/HAP 版本元数据 | 0.3.0（android versionCode 300） | 全部 |
-| B2 | dsh 基线 | 产物内 dsh-dist/node_modules/@deepseek-ai/dsh version | 0.3.0-rc.2 | desktop/hos |
+| B2 | dsh 基线 | 产物内 dsh-dist/node_modules/@deepseek-ai/dsh version | 0.3.0-rc.5 | desktop/hos |
 | B3 | 补丁生效 | 启动后无欢迎引导页；目录选择走 browse；无 HMR 报错 | 补丁行为保持 | desktop/hos |
 | B4 | 无旧版本串 | grep 产物与仓库文档 0.2.2 / dsh-v0.2.2-rc.3 残留（排除历史日志） | 仅历史记录保留 | 全部 |
 
@@ -41,7 +41,7 @@
 
 | # | 用例 | 预期 |
 |---|---|---|
-| D1 | 三仓对齐（dsh-desktop @main / upstream dsh rc.1 / dsh-market v1.73.19） | 检出成功 |
+| D1 | 三仓对齐（dsh-desktop @main / upstream dsh dsh-v0.3.0-rc.5 / dsh-market v1.88.11） | 检出成功 |
 | D2 | electron-forge make 全量（deb/rpm/zip） | MAKE_EXIT=0，产物 aarch64 |
 | D3 | Xvfb（:99 无 root）+ Playwright arm64 Chromium | 自动化通路可用 |
 | D4 | A1-A4四项端到端 | 全部 PASS |
