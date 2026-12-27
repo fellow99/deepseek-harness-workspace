@@ -13,7 +13,7 @@
 | 层级 | 分类 | 文档数量 | 说明 |
 |------|------|---------|------|
 | 整体 | 项目级顶层文档 | 7 | 索引、结构、技术、架构、宪法、整体规格、整体方案 |
-| 模块 | 公共需求模块（0XX） | 20 | `011-version-*`（4 个版本）、`012-building-workflow`、`013-branding` |
+| 模块 | 公共需求模块（0XX） | 22 | `011-version-*`（6 个版本）、`012-building-workflow`、`013-branding` |
 | 模块 | 跨壳插件模块（2XX） | 6 | `201-dsh-market`、`204-plugin-git`、`205-plugin-branding`（各 spec + plan） |
 | **合计** | **7 根文件 / 9 模块目录 / 26 模块文件** | | |
 
@@ -49,6 +49,8 @@
 | 0.2.0 | [011-version-0.2.0/spec.md](./011-version-0.2.0/spec.md) | desktop/hos 升级到 `dsh-v0.2.0-rc.2`；patch 适配 |
 | 0.2.2 | [011-version-0.2.2/spec.md](./011-version-0.2.2/spec.md) | desktop/hos/ark/android 升级到 `dsh-v0.2.2-rc.3` |
 | 0.2.1 | [011-version-0.2.1/spec.md](./011-version-0.2.1/spec.md) | desktop/hos 升级到 `dsh-v0.2.1-rc.2`；ark/android 对齐 |
+| 0.3.0 | [011-version-0.3.0/spec.md](./011-version-0.3.0/spec.md) | 四壳升级到 `dsh-v0.3.0-rc.5`（原 `101-version-0.3.0` 改号） |
+| 0.4.0 | [011-version-0.4.0/spec.md](./011-version-0.4.0/spec.md) | 四壳升级到 `dsh-v0.4.0-rc.1`；补丁重建（desktop 4/7、hos 13/23 漂移） |
 | 任务/用例 | `011-version-*/{tasks,test-cases}.md` | 各版本任务与验收 |
 
 ### 012 — 构建工作流（building-workflow）
@@ -117,7 +119,7 @@
 
 | 编号 | 模块名 | 英文名 | 父工程目录 | 子工程使用 |
 |------|--------|--------|------------|------------|
-| 011 | 版本更新 | version | `011-version-0.1.5` ~ `0.2.2` | 父工程 |
+| 011 | 版本更新 | version | `011-version-0.1.5` ~ `0.4.0` | 父工程 |
 | 012 | 构建工作流 | building-workflow | `012-building-workflow` | desktop / android（hos/ark 暂无） |
 | 013 | 品牌化 | branding | `013-branding` | desktop / hos / ark / android |
 | 201 | dsh-market 插件市场 | dsh-market | `201-dsh-market` | desktop / hos / ark / android |
