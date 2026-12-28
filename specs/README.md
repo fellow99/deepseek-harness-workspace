@@ -4,7 +4,7 @@
 **版本：** 工作区聚合（各子工程版本见下表）
 **技术栈：** Electron 43 / Electron-on-HarmonyOS 37 / ArkTS + ArkWeb / Kotlin + WebView；统一封装 deepseek-harness
 **文档生成时间：** 2026-11-01
-**最后更新：** 2026-11-01（按 0XX / 1XX / 2XX 编号规则整理；新增 2XX 跨壳插件模块 201/204/205）
+**最后更新：** 2026-12-27（新增 `011-version-0.4.0`；`101-version-0.3.0` 改号为 `011-version-0.3.0`）
 
 ---
 
@@ -13,9 +13,9 @@
 | 层级 | 分类 | 文档数量 | 说明 |
 |------|------|---------|------|
 | 整体 | 项目级顶层文档 | 7 | 索引、结构、技术、架构、宪法、整体规格、整体方案 |
-| 模块 | 公共需求模块（0XX） | 22 | `011-version-*`（6 个版本）、`012-building-workflow`、`013-branding` |
+| 模块 | 公共需求模块（0XX） | 33 | `011-version-*`（7 个版本）、`012-building-workflow`、`013-branding` |
 | 模块 | 跨壳插件模块（2XX） | 6 | `201-dsh-market`、`204-plugin-git`、`205-plugin-branding`（各 spec + plan） |
-| **合计** | **7 根文件 / 9 模块目录 / 26 模块文件** | | |
+| **合计** | **7 根文件 / 12 模块目录 / 39 模块文件** | | |
 
 > 按需求约定，父工程**不生成** `API.md`、`overall-api.md`、`overall-data-model.md`、`overall-test-cases.md`。
 > 编号规则见 [constitution.md](./constitution.md)：`0XX` = 各子工程公共需求，`1XX` = 各工程基础功能（以 android 为基准），`2XX` = 补丁/插件。
@@ -106,11 +106,11 @@
 
 | 工程 | 版本 | 技术路线 | specs 入口 |
 |------|------|----------|------------|
-| `dsh-desktop` | 0.2.1 | Electron 43 | [dsh-desktop/specs/README.md](../dsh-desktop/specs/README.md) |
-| `dsh-desktop-hos` | 0.2.1 | Electron 37 on HarmonyOS | [dsh-desktop-hos/specs/README.md](../dsh-desktop-hos/specs/README.md) |
-| `dsh-desktop-ark` | 0.2.1 | ArkWeb + Node 24.2.0 | [dsh-desktop-ark/specs/README.md](../dsh-desktop-ark/specs/README.md) |
-| `dsh-desktop-android` | 0.1.0 | WebView + Node 24.22.1 | [dsh-desktop-android/specs/README.md](../dsh-desktop-android/specs/README.md) |
-| `deepseek-harness` | `dsh-v0.2.1-rc.2` | 上游宿主 | — |
+| `dsh-desktop` | 0.4.0 | Electron 43 | [dsh-desktop/specs/README.md](../dsh-desktop/specs/README.md) |
+| `dsh-desktop-hos` | 0.4.0 | Electron 37 on HarmonyOS | [dsh-desktop-hos/specs/README.md](../dsh-desktop-hos/specs/README.md) |
+| `dsh-desktop-ark` | 0.4.0 | ArkWeb + Node 26.13.0 | [dsh-desktop-ark/specs/README.md](../dsh-desktop-ark/specs/README.md) |
+| `dsh-desktop-android` | 0.4.0 | WebView + Node 26.13.0 | [dsh-desktop-android/specs/README.md](../dsh-desktop-android/specs/README.md) |
+| `deepseek-harness` | `dsh-v0.4.0-rc.1` | 上游宿主 | — |
 | `dsh-market` | 各壳锁定 | 插件市场 | — |
 
 ---
