@@ -1,5 +1,7 @@
 # #4 可扩展可写根 · Discussion 正文
 
+> ⚠️ **停止维护**：对应补丁所在的 `dsh-desktop-hos`（Electron on HarmonyOS Edition）已停止维护，作为归档工程脱离本 workspace（仓库：<https://github.com/fellow99/dsh-desktop-hos>）。本文档仅作历史记录保留。
+
 > 目标：`deepseek-ai/deepseek-harness` → Discussions
 > 优先级：**第 2 条发**（不改 API 形状，风险低）
 > 对应补丁：`dsh-desktop-hos/patches/dsh-v0.2.0-rc.2/dsh-extra-writable-roots.patch`（53 行，1 个文件）

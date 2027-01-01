@@ -1,5 +1,7 @@
 # #5 硬链接回退 · Discussion 正文
 
+> ⚠️ **停止维护**：对应补丁所在的 `dsh-desktop-hos`（Electron on HarmonyOS Edition）已停止维护，作为归档工程脱离本 workspace（仓库：<https://github.com/fellow99/dsh-desktop-hos>）。本文档仅作历史记录保留。
+
 > 目标：`deepseek-ai/deepseek-harness` → Discussions（**不是 PR**，上游不接受外部 PR）
 > 优先级：**第 1 条发**（真 bug，不涉 API 形状）
 > 对应补丁：`dsh-desktop-hos/patches/dsh-v0.2.0-rc.2/dsh-fs-hardlink-fallback.patch`（62 行，1 个文件）

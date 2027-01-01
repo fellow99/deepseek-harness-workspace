@@ -1,5 +1,7 @@
 # dsh-desktop-hos 推广途径清单
 
+> ⚠️ **停止维护**：`dsh-desktop-hos`（Electron on HarmonyOS Edition）已停止维护，作为归档工程脱离本 workspace（仓库：<https://github.com/fellow99/dsh-desktop-hos>）。本文档仅作历史记录保留。
+
 > 编制日期：2026-10-17（同日按「已稳定投稿」的现状重排 P0）
 > 与 [`社区推广方案.md`](社区推广方案.md) §5 的关系：那份讲**受众分层与选题**，这份讲**渠道、门槛与第一个动作**。
 > 渠道可用性已逐条核实（见 §7）。

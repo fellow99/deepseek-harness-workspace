@@ -1,5 +1,7 @@
 # #1 + #2 + #3 变更原语提案 · Discussion 正文
 
+> ⚠️ **停止维护**：对应补丁所在的 `dsh-desktop-hos`（Electron on HarmonyOS Edition）已停止维护，作为归档工程脱离本 workspace（仓库：<https://github.com/fellow99/dsh-desktop-hos>）。本文档仅作历史记录保留。
+
 > 目标：`deepseek-ai/deepseek-harness` → Discussions
 > 优先级：**第 3 条发**（等前两条有回应）
 > 对应补丁：

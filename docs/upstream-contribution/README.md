@@ -1,5 +1,7 @@
 # 上游贡献推进方案：5 个通用 patch
 
+> ⚠️ **停止维护**：本方案的补丁对象 `dsh-desktop-hos`（Electron on HarmonyOS Edition）已停止维护，作为归档工程脱离本 workspace（仓库：<https://github.com/fellow99/dsh-desktop-hos>）。本文档仅作历史记录保留。
+
 > 编制日期：2026-10-17
 > 对象：`dsh-desktop-hos/patches/dsh-v0.2.0-rc.2/` 里的 5 个通用型 patch
 > 目标仓库：`deepseek-ai/deepseek-harness`（251,254★）

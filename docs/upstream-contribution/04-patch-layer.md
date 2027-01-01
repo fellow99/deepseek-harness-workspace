@@ -1,5 +1,7 @@
 # 社区 patch layer：让 5 个 patch 在「没有 PR 通道」时也能被用上
 
+> ⚠️ **停止维护**：补丁来源 `dsh-desktop-hos`（Electron on HarmonyOS Edition）已停止维护，作为归档工程脱离本 workspace（仓库：<https://github.com/fellow99/dsh-desktop-hos>）。本文档仅作历史记录保留。
+
 > 定位：上游明确不接受外部 PR，所以这 5 个 patch 的最终归宿不是 PR，而是**一个可被引用的补丁层**。
 > 它同时是 #5/#4/#1-3 三条 Discussion 的「证据」：贴出去的不是一段代码，而是一个有人用、有版本矩阵、有 CI 的产物。
 
