@@ -27,7 +27,6 @@ yarn-error.log*
 *.sw?
 
 /dist
-/harmonypc-electron-versions
 /_test
 
 .cache
