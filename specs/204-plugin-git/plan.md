@@ -1,7 +1,7 @@
 # 204 · GIT 插件（技术方案 · 父工程）
 
-> HOW：三壳（hos/ark/android）的统一做法 + 落点。WHAT 见 [spec.md](./spec.md)（`FR-204-*`）。
-> 各壳细案：`dsh-desktop-hos/specs/204-plugin-git/plan.md`、`dsh-desktop-ark/…/plan.md`、`dsh-desktop-android/…/plan.md`。
+> HOW：两壳（ark/android）的统一做法 + 落点。WHAT 见 [spec.md](./spec.md)（`FR-204-*`）。
+> 各壳细案：`dsh-desktop-ark/…/plan.md`、`dsh-desktop-android/…/plan.md`。
 
 ## 1. 统一架构
 
@@ -18,15 +18,15 @@ ctx.credentials + <dsh 配置目录>/.git-credentials（0600）
 
 ## 2. 各壳落点
 
-| 关注点 | `dsh-desktop-hos` | `dsh-desktop-ark` | `dsh-desktop-android` |
-|---|---|---|---|
-| 插件包 | `plugins/harmony-plugin-git` | `packages/git-ohos` | `packages/git-android` |
-| 挂载 | `profiles/desktop/cordis.patch.yml` `insert`（host 平面，FR-204-003 例外，已在 `plugins/README.md` 登记） | `packages/bundle-ohos/cordis.patch.yml` `insert` | `packages/bundle-android/cordis.patch.yml` `insert` |
-| 工具实现 | `lib/tools/*.js`（一动词一文件） | `lib/tools/*.js` | `lib/tools/*.js` |
-| git 引擎 | `isomorphic-git`（依赖随包；`jsdiff` 用宿主闭包） | `isomorphic-git` | `isomorphic-git@1.44.2`（嵌套闭包随包 vendor） |
-| 依赖物化 | 构建期 | `assemble-payload.mjs::collectGitRuntime` | `assemble-payload.mjs`（git 闭包断言 + 随包 vendor） |
-| 凭据文件 | `<dsh 配置目录>/.git-credentials` | 同 | 同（`0600`，临时文件+rename） |
-| 网络协议 | http(s) | http(s) | 仅 http(s)（`git://` 不识别） |
+| 关注点 | `dsh-desktop-ark` | `dsh-desktop-android` |
+|---|---|---|
+| 插件包 | `packages/git-ohos` | `packages/git-android` |
+| 挂载 | `packages/bundle-ohos/cordis.patch.yml` `insert` | `packages/bundle-android/cordis.patch.yml` `insert` |
+| 工具实现 | `lib/tools/*.js` | `lib/tools/*.js` |
+| git 引擎 | `isomorphic-git` | `isomorphic-git@1.44.2`（嵌套闭包随包 vendor） |
+| 依赖物化 | `assemble-payload.mjs::collectGitRuntime` | `assemble-payload.mjs`（git 闭包断言 + 随包 vendor） |
+| 凭据文件 | 同 | 同（`0600`，临时文件+rename） |
+| 网络协议 | http(s) | 仅 http(s)（`git://` 不识别） |
 
 ## 3. 关键实现要点（跨壳共有）
 

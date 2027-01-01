@@ -22,7 +22,7 @@
 - [ ] T2.3 website：index.html / index_zh.html 首行拆分版本口径
 - [ ] T2.4 website：两处状态区 desktop 状态更新为 v0.1.7
 - [ ] T2.5 website：README.md 版本段更新
-- [ ] T2.6 父工程：README.md / README_zh.md 版本表（desktop=0.1.7，hos 保留 0.1.5）
+- [ ] T2.6 父工程：README.md / README_zh.md 版本表（desktop=0.1.7）
 
 ## T3 Desktop 构建
 - [ ] T3.1 清理中间产物：dsh-dist / out / .vite

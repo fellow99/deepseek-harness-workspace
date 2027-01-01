@@ -15,16 +15,7 @@
 | D7 | 图片分析 | 上传图片发起分析对话 | 收到模型回复 |
 | D8 | 端侧能力 | 对照 docs/能力对照清单.md desktop 列 | 逐项核对声明，记录差异 |
 
-## 二、dsh-desktop-hos（本日构建，真机次）
-
-| ID | 用例 | 预期 |
-|---|---|---|
-| H1 | 编译构建成功 | build-dsh(13 补丁)→collect-dsh→HAP；exit 0 |
-| H2 | 补丁全部应用 | 13 补丁（3 重锚）--check 全过 |
-| H3 | 版本正确 | HAP / app.json5 versionName=0.2.2, versionCode=1100；载荷 0.2.2-rc.3 |
-| H4 | 真机部署+功能 | ⏭️ 延后次日 |
-
-## 三、dsh-desktop-ark（本日构建，真机次）
+## 二、dsh-desktop-ark（本日构建，真机次）
 
 | ID | 用例 | 预期 |
 |---|---|---|
@@ -33,7 +24,7 @@
 | A3 | 版本正确 | HAP versionName=0.2.2/versionCode=202；载荷 0.2.2-rc.3 |
 | A4 | 真机部署+功能 | ⏭️ 延后次日 |
 
-## 四、dsh-desktop-android（本日构建，真机次）
+## 三、dsh-desktop-android（本日构建，真机次）
 
 | ID | 用例 | 预期 |
 |---|---|---|
@@ -42,42 +33,40 @@
 | AN3 | 版本正确 | APK versionName=0.2.2/versionCode=202；载荷 0.2.2-rc.3 |
 | AN4 | 真机安装+功能 | ⛔ 延后次日 |
 
-## 五、dsh-desktop-website
+## 四、dsh-desktop-website
 
 | ID | 用例 | 预期 |
 |---|---|---|
 | W1 | 版本展示 | index.html/index_zh.html/README 均为 0.2.2/dsh-v0.2.2-rc.3，无 rc.1 残留 |
 
-## 六、回归（收尾）
+## 五、回归（收尾）
 
 | ID | 用例 | 预期 |
 |---|---|---|
 | R1 | desktop 产物 | app 0.2.2 / dsh 0.2.2-rc.3 |
-| R2 | hos/ark/android 产物 | 0.2.2 / versionCode 1100/202/202；载荷 0.2.2-rc.3 |
+| R2 | ark/android 产物 | 0.2.2 / versionCode 202/202；载荷 0.2.2-rc.3 |
 | R3 | 父 README 版本表 | 各壳 0.2.2 / dsh-v0.2.2-rc.3 |
 | R4 | git 提交前缀 | 全部 Conventional Commits（git-commit 技能） |
 | R5 | 无敏感信息 | 补丁/提交/文档无 API KEY |
 | R6 | 代码审查 | requesting + receiving-code-review，Critical=0 |
 
-## 七、执行结论（2026-11-15，全自动第一轮）
+## 六、执行结论（2026-11-15，全自动第一轮）
 
 | 组 | 结论 |
 |---|---|
 | D1–D3（desktop 构建） | ✅ 通过：package EXIT=0；app 0.2.2 / Electron 43 / 载荷 0.2.2-rc.3 |
 | D4–D8（desktop 功能/端侧） | ⏳ 待交互式会话（GUI 设 KEY / 建工作区 / 对话 / 图片 / 能力回归） |
-| H1–H3（hos 构建） | ⚠️ 载荷构建过（13 补丁）；HAP 被运行时外壳 ArkTS 严格性错误阻断（非 rc.3 引入） |
-| H4（hos 真机） | ⛔ 延后次日 |
 | A1–A3（ark 构建） | ✅ 通过：HAP unsigned 145MB；0.2.2·202；载荷 0.2.2-rc.3 |
 | A4（ark 真机） | ⛔ 延后次日 |
 | AN1–AN3（android 构建） | ✅ 通过：APK 222MB；0.2.2·202；载荷 0.2.2-rc.3 |
 | AN4（android 真机） | ⛔ 延后次日 |
 | W1（website） | ✅ 通过：中英页 + README 均 rc.3，无 rc.1 残留 |
-| R1–R3（回归） | ✅ desktop/ark/android 产物 0.2.2·rc.3；父 README 版本表已同步；hos 载荷 rc.3 |
+| R1–R3（回归） | ✅ desktop/ark/android 产物 0.2.2·rc.3；父 README 版本表已同步 |
 | R4（提交前缀） | ✅ 全部 Conventional Commits（build/docs） |
 | R5（无敏感信息） | ✅ 补丁/提交/文档无 API KEY |
 | R6（代码审查） | ✅ 0 Critical / 0 Important / 若干 Minor（非本轮引入） |
 
-## 八、Ubuntu arm64 真机端到端（2026-11-15 第三轮，Playwright 自动化）
+## 七、Ubuntu arm64 真机端到端（2026-11-15 第三轮，Playwright 自动化）
 
 环境：Ubuntu 22.04.5/aarch64（192.168.0.119）、Xvfb :99（零 root 解包）、Playwright arm64 Chromium 直连进程内 dsh web；本地原生 electron-forge make 产物 deb/rpm/zip。
 
@@ -93,12 +82,12 @@
 | L8 | flock 原生模块 | 会话持久化加载 system.node | 无 Cannot find module | ⚠️→✅ 首测缺失（构建缺陷），补 build:native-system 重打包后 PASS |
 
 ### L8 缺陷与修复记录
-- 根因：平台包以 `workspace:~` 引用、pnpm install 物化空壳（无 bin/），build-dsh.mjs 漏跑 `build:native-system`；全平台（linux x64/arm64、macOS）同类，Windows 走另一抛错路径，ark/android/hos 各有 flock shim/stub 不受影响。
+- 根因：平台包以 `workspace:~` 引用、pnpm install 物化空壳（无 bin/），build-dsh.mjs 漏跑 `build:native-system`；全平台（linux x64/arm64、macOS）同类，Windows 走另一抛错路径，ark/android 各有 flock shim/stub 不受影响。
 - 修复：`dsh-desktop/scripts/build-dsh.mjs` 步骤3首行新增 `run('corepack pnpm run build:native-system', dshRoot)`（--host-addon-only 仅产当前 host glibc .node，无需 musl-gcc；Windows exit 0 跳过）。
 - 验证：清空 linux-arm64/bin 后单跑该命令从无到有产出 aarch64 glibc system.node（CMD_EXIT=0）；重打包重装后 L4–L7 全 PASS。
 - 审查：0 Critical / 0 Important；详见 `logs/20261115-1/TEST_REPORT-第三轮-arm64真机端到端.md`。
 
-## 九、CI 全链路验收（2026-11-15，run 43716608667，head 93c1968）
+## 八、CI 全链路验收（2026-11-15，run 43716608667，head 93c1968）
 
 环境：GitHub 托管原生 runner；公开仓库免费 ARM 容量。
 
@@ -116,7 +105,7 @@
 - 修复：ci.yml + release.yml 的 matrix.os 改为 `ubuntu-24.04-arm`；artifact 名 `dist-ubuntu-arm64` 与 label 解耦、保持不变。
 - 物理下载解包核验：非必需（job 日志已为源头铁证）；1GB artifact 经本机直连仅 ~65KB/s，已停止下载。
 
-## 十、Linux/macOS 子进程 runner 缺陷修复验收（2026-11-16，run 43798948393，head 6f45d3f）
+## 九、Linux/macOS 子进程 runner 缺陷修复验收（2026-11-16，run 43798948393，head 6f45d3f）
 
 ### 缺陷（Debian x64 真机系统排查定位，四阶段调试闭环）
 - 现象：打包态 fs 读写正常，但 Bash/ripgrep/Grep/Glob/PTY 类子进程工具全失败，报 `subprocess scope exited before its bootstrap consumed the launch request`（linux-scope.ts:277 LinuxScopeNotStartedError），并请求 danger-full-access 提权。

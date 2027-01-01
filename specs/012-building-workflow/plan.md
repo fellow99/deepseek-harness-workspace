@@ -14,7 +14,6 @@
 | dsh-desktop | `.github/workflows/ci.yml` | push main / PR | 三平台 `out/make/` |
 | dsh-desktop | `.github/workflows/release.yml` | tags `v*` / `workflow_dispatch` | 三平台安装包 + GitHub Release |
 | dsh-desktop-android | `.github/workflows/android-build.yml` | tags `v*` / `workflow_dispatch` | APK + GitHub Release |
-| dsh-desktop-hos | —（无 Actions） | DevEco / hvigor 本地 | HAP |
 | dsh-desktop-ark | —（无 Actions） | DevEco CLT / hvigor 本地 | HAP |
 
 ### 1.2 运行环境

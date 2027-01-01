@@ -1,7 +1,7 @@
 # ARCHITECTURE.md — 整体架构
 
 > 工程：`deepseek-harness-workspace`
-> 本文档描述整个工作区的整体架构：分层、四个交付壳的运行时模型、共享数据面、构建/发布拓扑与关键决策。
+> 本文档描述整个工作区的整体架构：分层、三个交付壳的运行时模型、共享数据面、构建/发布拓扑与关键决策。
 > 各子工程的具体实现见其 `specs/ARCHITECTURE.md` 与模块 `plan.md`。
 > Last Updated: 2026-11-01
 
@@ -9,7 +9,7 @@
 
 ## 1. 架构总览
 
-工作区不是单一应用，而是**一个上游宿主 + 四个交付壳 + 一个运行时/市场生态**的聚合：
+工作区不是单一应用，而是**一个上游宿主 + 三个交付壳 + 一个运行时/市场生态**的聚合：
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
@@ -17,25 +17,20 @@
 │   Windows · Linux · macOS        HarmonyOS 2in1/tablet        Android │
 └───────┬──────────────────────────────┬──────────────────────────┬──┘
         │                              │                          │
-┌───────▼────────┐        ┌────────────▼───────────┐   ┌──────────▼─────────┐
-│  dsh-desktop   │        │ dsh-desktop-hos        │   │ dsh-desktop-ark    │
-│  Electron 43   │        │ Electron 37 on Harmony │   │ ArkWeb + libnode   │
-│  Chromium+Node │        │ Chromium + Node 22.17  │   │ Node 24.2 (in-proc)│
-└───────┬────────┘        └────────────┬───────────┘   └──────────┬─────────┘
+┌───────▼─────────┐       ┌────────────▼──────────┐   ┌──────────▼──────────┐
+│  dsh-desktop    │       │ dsh-desktop-ark       │   │ dsh-desktop-android │
+│  Electron 43    │       │ ArkWeb + libnode      │   │ WebView + libnode   │
+│  Chromium+Node  │       │ Node 24.2 (in-proc)   │   │ Node 24.22 (in-proc)│
+└───────┬─────────┘       └────────────┬──────────┘   └──────────┬──────────┘
         │                              │                          │
-        │                    ┌─────────▼─────────┐       ┌────────▼─────────┐
-        │                    │ dsh-desktop-android│      │ 系统能力 / HAP     │
-        │                    │ WebView + libnode  │      │ ArkWeb / ArkUI     │
-        │                    │ Node 24.22 (in-proc)│      └────────────────────┘
-        │                    └─────────┬─────────┘
-        └──────────────┬───────────────┴───────────────┬────────────────────┘
-                       │                               │
-              ┌────────▼────────┐              ┌───────▼────────┐
-              │  dsh Host       │              │  dsh Web UI    │
-              │  webserver      │  same-origin │  (upstream)    │
-              │  apiProxy       │◄────────────►│  WebApiClient  │
-              │  connection     │  HTTP + WS   │                │
-              └────────┬────────┘              └────────────────┘
+        └───────────────┬──────────────┴───────────────┬──────────┘
+                        │                              │
+              ┌─────────▼────────┐            ┌────────▼─────────┐
+              │  dsh Host        │            │  dsh Web UI      │
+              │  webserver       │ same-origin│  (upstream)      │
+              │  apiProxy        │◄──────────►│  WebApiClient    │
+              │  connection      │  HTTP + WS │                  │
+              └────────┬─────────┘            └──────────────────┘
                        │
         ┌──────────────┼───────────────────────┐
         │              │                       │
@@ -50,7 +45,7 @@
 1. dsh Host 在应用进程内启动，webserver 同时服务 SPA dist 与 `/api`。
 2. 渲染层同源加载该 webserver，复用上游 `WebApiClient`（HTTP + WebSocket）。
 3. 不 fork 上游 Web UI，不新造业务协议；平台差异通过 profile / bundle / seam 插件 / 垫片 / 少量 patch 解决。
-4. 四个壳共享同一套规格编号与能力语义，便于跨平台互译。
+4. 三个壳共享同一套规格编号与能力语义，便于跨平台互译。
 
 ---
 
@@ -67,7 +62,7 @@
 
 ---
 
-## 3. 四个壳的运行时模型
+## 3. 三个壳的运行时模型
 
 ### 3.1 dsh-desktop（Electron）
 
@@ -83,20 +78,7 @@ Electron main (Node)
 - 平台适配：3 个 dsh patch（HMR off、native picker off、welcome notice off）。
 - 生命周期：关窗即退出；`before-quit` 优雅关闭 Host。
 
-### 3.2 dsh-desktop-hos（Electron on HarmonyOS）
-
-```
-EntryAbility (ArkTS) → Electron-on-HarmonyOS runtime
-  → main process (Node 22.17)
-    → dsh Host（webserver 0.0.0.0:<port>）
-  → BrowserWindow 加载局域网 IP / 同源 URL
-```
-
-- 数据面：HarmonyOS loopback 隔离 → 绑定 wildcard + 在 session 内改写 `Host`/`Origin` 回 loopback。
-- 平台适配：13 个 dsh patch（symlink→copy、allow-all-interfaces、flock/hardlink fallback、fs 原语、可写根、rebrand 等）。
-- 安全边界：仅对本应用内嵌渲染进程改写；局域网其他设备仍受 loopback-only 特权围栏限制。
-
-### 3.3 dsh-desktop-ark（ArkWeb + Node）
+### 3.2 dsh-desktop-ark（ArkWeb + Node）
 
 ```
 EntryAbility / Index.ets (ArkWeb)
@@ -111,7 +93,7 @@ EntryAbility / Index.ets (ArkWeb)
 - 运行形态：默认 `compat`（`--jitless`，零 ACL）；可选 `jit`（需 `ALLOW_WRITABLE_CODE_MEMORY`）。
 - 单进程、单实例、Node 不可重启：崩溃即终态。
 
-### 3.4 dsh-desktop-android（WebView + Node）
+### 3.3 dsh-desktop-android（WebView + Node）
 
 ```
 MainActivity (Kotlin/View)
@@ -130,7 +112,7 @@ MainActivity (Kotlin/View)
 
 ## 4. 共享数据面
 
-四个壳都遵循**同源数据面**：
+三个壳都遵循**同源数据面**：
 
 ```
 Renderer (dsh Web UI)
@@ -155,13 +137,11 @@ dsh Host（应用进程内）
 deepseek-harness (tag dsh-v0.2.1-rc.2)
         │
         ├── dsh-desktop        → patches/dsh-v0.2.1-rc.2/ + build-dsh
-        ├── dsh-desktop-hos    → patches/dsh-v0.2.1-rc.2/ + build-dsh
         ├── dsh-desktop-ark    → assemble-payload（profile/bundle/seam）→ dsh.tar.gz
         └── dsh-desktop-android→ assemble-payload → dsh.tar（裸 ustar）
 ```
 
 - 桌面：Electron Forge `make` 产出 exe/dmg/deb/rpm/zip；GitHub Actions 三平台矩阵。
-- hos：`collect-runtime → build-dsh → collect-dsh → tar → hvigor assembleHap`；AppGallery 签名。
 - ark：`assemble-payload → package-payload → hvigor assembleHap`；ohpm 依赖 + `runtime.lock.json`。
 - android：`assemble-payload → package-payload → provision-engine → gradlew assembleFull*`；GitHub Actions tag 构建 + Release。
 
@@ -170,7 +150,6 @@ deepseek-harness (tag dsh-v0.2.1-rc.2)
 | 壳 | 产物 | 分发 |
 |----|------|------|
 | desktop | 安装包（未签名） | GitHub Releases |
-| hos | HAP（debug/release 签名） | AppGallery / 侧载 debug |
 | ark | HAP（debug/release 签名） | AppGallery / 侧载 |
 | android | APK（full/store） | GitHub Releases / Play（规划） |
 

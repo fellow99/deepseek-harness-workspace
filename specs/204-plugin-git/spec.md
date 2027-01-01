@@ -1,6 +1,6 @@
 # 204 · GIT 插件（21 工具 · 功能规格 · 父工程）
 
-> Module: 204-plugin-git ｜ 范围：`dsh-desktop-hos` / `dsh-desktop-ark` / `dsh-desktop-android`（`desktop` 无此模块：其宿主可直接用系统 git）
+> Module: 204-plugin-git ｜ 范围：`dsh-desktop-ark` / `dsh-desktop-android`（`desktop` 无此模块：其宿主可直接用系统 git）
 > Status: Implemented（as-built）｜ Last Updated: 2026-11-01
 > 关联：各壳 `204-plugin-git/plan.md`；上游 `ctx.fs` / `ctx.sandbox` / `ctx.credentials` / `ctx.tools`；`110`（契约风格参考）
 
@@ -97,15 +97,15 @@
 
 ## 4. 跨壳差异矩阵（as-built）
 
-| 维度 | `desktop` | `dsh-desktop-hos` | `dsh-desktop-ark` | `dsh-desktop-android` |
-|---|---|---|---|---|
-| 是否提供 | 否（用系统 git） | 是 | 是 | 是 |
-| 插件包 | — | `harmony-plugin-git` | `packages/git-ohos` | `packages/git-android` |
-| 挂载 | — | desktop profile `insert` 单行（host 平面，有意例外） | `bundle` `insert` 行 | `bundle` `insert` 行 |
-| git 依赖 | — | `isomorphic-git` + 宿主 `jsdiff` | `isomorphic-git` | `isomorphic-git` 1.44.2（闭包随包） |
-| rebase | — | 不交付 | 不交付 | 不交付 |
-| 网络协议 | — | http(s) | http(s) | 仅 http(s)（`git://` 不支持） |
-| 证据 | — | 见其 logs | 见其 logs | 21 工具注册 + clone/push 实证 |
+| 维度 | `desktop` | `dsh-desktop-ark` | `dsh-desktop-android` |
+|---|---|---|---|
+| 是否提供 | 否（用系统 git） | 是 | 是 |
+| 插件包 | — | `packages/git-ohos` | `packages/git-android` |
+| 挂载 | — | `bundle` `insert` 行 | `bundle` `insert` 行 |
+| git 依赖 | — | `isomorphic-git` | `isomorphic-git` 1.44.2（闭包随包） |
+| rebase | — | 不交付 | 不交付 |
+| 网络协议 | — | http(s) | 仅 http(s)（`git://` 不支持） |
+| 证据 | — | 见其 logs | 21 工具注册 + clone/push 实证 |
 
 ---
 

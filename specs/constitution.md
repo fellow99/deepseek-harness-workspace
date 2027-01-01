@@ -13,9 +13,10 @@
 
 - 父工程 `deepseek-harness-workspace`
 - `dsh-desktop`（Electron 桌面壳）
-- `dsh-desktop-hos`（Electron on HarmonyOS Edition）
 - `dsh-desktop-ark`（HarmonyOS Edition）
 - `dsh-desktop-android`（Android Edition）
+
+> 注：`dsh-desktop-hos`（Electron on HarmonyOS Edition）已停止维护并脱离本工作区（归档仓库：<https://github.com/fellow99/dsh-desktop-hos>），不再受本宪法约束。
 
 各子工程可在本宪法之上追加更严格的工程原则，但**不得违反**本文件的编号、文档分工与产品边界。
 
@@ -60,13 +61,13 @@
 | 编号 | 模块 | 规则 |
 |------|------|------|
 | `011-version-<VERSION>` | 版本更新 | 原 `101-version-*` **统一改号为 `011-version-*`**；父工程创建 `specs/011-version-<VERSION>/`。历史 `101-version-*` 不再使用。 |
-| `012-building-workflow` | 构建工作流 | 父工程创建 `specs/012-building-workflow/`；有 CI 的工程（desktop / android）使用同号模块；**鸿蒙工程暂无**（hos / ark 经 DevEco/hvigor 本地构建，不建 012）。 |
+| `012-building-workflow` | 构建工作流 | 父工程创建 `specs/012-building-workflow/`；有 CI 的工程（desktop / android）使用同号模块；**鸿蒙工程暂无**（ark 经 DevEco/hvigor 本地构建，不建 012）。 |
 | `013-branding` | 品牌化 | 原 `010-assets` **并入 `013-branding`**；父工程创建 `specs/013-branding/`；**各子工程如果没有就必须补充本模块文档**。 |
 
 补充规则：
 
 - `000-scaffold`：工程搭建基线，保留 `000` 例外编号，不参与 0XX 公共模块编号（当前仅 android 使用）。
-- `3XX`：技能类规范预留（当前 hos `301-skill-runtime-capabilities`）。
+- `3XX`：技能类规范预留（已使用：`301-skill-runtime-capabilities`，见已归档的 dsh-desktop-hos）。
 
 ### C6 1XX — 各工程自己的基础功能模块
 
@@ -93,13 +94,8 @@
 
 | 编号 | 语义 | 当前使用 |
 |------|------|----------|
-| 111 | build-pipeline | hos 构建编排 |
-| 112 | tool-bash | hos 命令执行工具 |
 | 113 | tray | desktop 系统托盘 |
-| 114 | lifecycle-safety | desktop / hos 生命周期与安全 |
-| 115 | host | desktop / hos Host 宿主 |
 | 116 | notification | desktop 原生通知 |
-| 117 | runtime-provisioning | hos 运行时供给 |
 | 118 | preload-bridge | desktop 薄 IPC 桥（历史） |
 | 119 | jitless | ark 无 JIT 模式（原 109） |
 
@@ -110,10 +106,8 @@
 
 | 编号 | 模块 | 使用工程 |
 |------|------|----------|
-| 201 | dsh-market 插件市场 | desktop / hos / ark / android |
-| 202 | plugin-fs-mutate | hos |
-| 203 | plugin-workspace-picker | hos |
-| 204 | plugin-git | hos / ark / android |
+| 201 | dsh-market 插件市场 | desktop / ark / android |
+| 204 | plugin-git | ark / android |
 | 205 | plugin-branding（Web 品牌位） | ark / android |
 | 206 | plugin-fs-search | android |
 
@@ -142,7 +136,7 @@
 | `README.md` | 文档索引、模块导航、阅读顺序 |
 | `STRUCTURE.md` | 整个工作区目录结构、子工程角色、编号映射 |
 | `TECH.md` | 整个工作区技术选型与版本策略 |
-| `ARCHITECTURE.md` | 整个工作区架构、四壳运行时模型、数据面、构建拓扑 |
+| `ARCHITECTURE.md` | 整个工作区架构、三壳运行时模型、数据面、构建拓扑 |
 | `constitution.md` | 宪法原则、编号规则、文档分工 |
 | `overall-spec.md` | 跨工程整体规格（技术无关） |
 | `overall-plan.md` | 跨工程整体技术方案 |

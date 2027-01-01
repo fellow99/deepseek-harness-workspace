@@ -11,7 +11,7 @@ deepseek-harness 上游自 `dsh-v0.2.1-rc.3` 之后连续发布：
 
 `dsh-v0.2.1-rc.4` → `dsh-v0.2.1-rc.5` → `dsh-v0.2.2-alpha.2/3` → `dsh-v0.2.2-rc.1..rc.5` → `dsh-v0.2.3-alpha.1..4` → `dsh-v0.3.0-alpha.1` → `dsh-v0.3.0-rc.1` → **`dsh-v0.3.0-rc.2`（本次基线）**
 
-各壳工程（desktop / hos / ark / android / website）在 rc.1 轮已完成升级并打 tag=v0.3.0。本次需求：**移除各工程 tag=v0.3.0，将基线升级到 `dsh-v0.3.0-rc.2` 后重新打 tag=v0.3.0**。
+各壳工程（desktop / ark / android / website）在 rc.1 轮已完成升级并打 tag=v0.3.0。本次需求：**移除各工程 tag=v0.3.0，将基线升级到 `dsh-v0.3.0-rc.2` 后重新打 tag=v0.3.0**。
 
 上游 v0.3.0-rc.2 变化（rc.1 → rc.2，共 68 提交，摘自官方 release notes）：
 
@@ -35,20 +35,18 @@ deepseek-harness 上游自 `dsh-v0.2.1-rc.3` 之后连续发布：
   - **rc.4**：Bash 工具执行时接受省略 `description`（模型 schema 仍必填）。
   - **rc.5**：pwsh 工具执行时接受省略 `description`，改进前台命令超时转后台的状态显示。
 - **desktop 6 个补丁目标文件**在 rc.2→rc.5 **零变更** → 复制 `patches/dsh-v0.3.0-rc.2/` → `patches/dsh-v0.3.0-rc.5/`，无需重锚。
-- **hos 10 个补丁目标文件**唯一交集为根 `package.json`，仅 version 串 rc.2→rc.5，`postinstall` 行上下文未变 → 复制补丁目录，无需重锚。
 - **ark/android 零源码补丁**：垫片/物化期补丁目标包（`fs-local`/`fs-sandbox`/`plugin-manager`/`attachment-local`/`node-pty`）源文件在 rc.2→rc.5 仅 package.json 版本串或零变更 → 构建期锚点断言兜底验证。
-- **CUA 默认启用平台门**（已核对源码）：`cua.patch.yml` 中 `ui-cua` 行 `disabled: process.platform !== 'darwin' && process.platform !== 'win32'`；`cuaEnabled` 仅由 `ui-cua` 提供，`runtime-group` 在无 `cuaEnabled` 时过滤所有 inject 该服务的行。android/ark/hos 的非 darwin/win32 平台不挂载 CUA，无冲突；desktop Windows 按上游默认启用 CUA。
+- **CUA 默认启用平台门**（已核对源码）：`cua.patch.yml` 中 `ui-cua` 行 `disabled: process.platform !== 'darwin' && process.platform !== 'win32'`；`cuaEnabled` 仅由 `ui-cua` 提供，`runtime-group` 在无 `cuaEnabled` 时过滤所有 inject 该服务的行。android/ark 的非 darwin/win32 平台不挂载 CUA，无冲突；desktop Windows 按上游默认启用 CUA。
 - **Node engines 要求**：rc.2→rc.5 未变化（`^24.22.3 || >=26.13.1`），维持 rc.1 轮决策（维持现状，实测）。
-- **HOS preset 行补丁**（collect-dsh 按行 id 禁用/补齐）与 `src-main/main.js` 运行期行表不依赖 rc.3 新增行，`chat.patch.yml` 新行在 HOS 上保留（`tool-registry-native` 依赖已随 web-app dependencies 物化）。
 - **结论：无破坏性冲突，无需上报阻断；补丁零重锚。**
 
 ## 2. 冲突评估（rc.2 增量复核，2026-12-15）
 
 ### C0 rc.1 → rc.2 变更 vs 各壳补丁位点交集（本次关键复核）
 
-对 `dsh-v0.3.0-rc.1..dsh-v0.3.0-rc.2`（68 提交、4112 文件，剔除 docs/snapshots/.agents 后 1892 文件）与 dsh-desktop/dsh-desktop-hos 全部补丁目标文件求精确交集：
+对 `dsh-v0.3.0-rc.1..dsh-v0.3.0-rc.2`（68 提交、4112 文件，剔除 docs/snapshots/.agents 后 1892 文件）与 dsh-desktop 全部补丁目标文件求精确交集：
 
-- **唯一交集为根 `package.json`**：变更内容为 version 串 0.3.0-rc.1→rc.2、`test:approval-policy` 脚本扩充、删除 3 个 verify 脚本与 `dsh-cua-bundle` devDep。hos 的 `dsh-disable-lefthook-postinstall.patch` 修改的 `postinstall` 行上下文**未变，补丁可原样应用**；desktop 的 6 个补丁目标文件在 rc.2 **零变更**。
+- **唯一交集为根 `package.json`**：变更内容为 version 串 0.3.0-rc.1→rc.2、`test:approval-policy` 脚本扩充、删除 3 个 verify 脚本与 `dsh-cua-bundle` devDep。desktop 的 6 个补丁目标文件在 rc.2 **零变更**。
 - **结论：补丁无需重锚**。流程：复制 `patches/dsh-v0.3.0-rc.1/` → `patches/dsh-v0.3.0-rc.2/`，更新构建脚本 patchDir/pin，构建期 `git apply` 幂等校验兜底。
 - C1（Node engines）：rc.2 未变更 engines 要求，维持 rc.1 轮决策（维持现状，实测）。
 - C3（CI 对象）：与 rc.1 轮相同，仅 ref 值升 rc.2。
@@ -61,17 +59,15 @@ deepseek-harness 上游自 `dsh-v0.2.1-rc.3` 之后连续发布：
 | 壳 | 内嵌 Node | 满足要求？ |
 |---|---|---|
 | dsh-desktop | Electron 43 内置 Node 24.17.0 | ❌（差 24.22.3） |
-| dsh-desktop-hos | harmonypc-electron（Electron 37）Node 22.17 | ❌（远低于；且 harmonypc-electron 不在本次涉及工程） |
 | dsh-desktop-ark | 进程内 libnode v24.2.0 | ❌（远低于） |
 | dsh-desktop-android | 进程内 libnode v26.13.0 small-icu | ❌（差 26.13.1 一个补丁） |
 
 - 该要求主要服务于 exec-host 实验 daemon；各壳均为进程内 Host 架构，engines 为声明性约束，实际功能影响预计有限，但 pnpm install 阶段可能告警。
-- 决策选项：① 维持现状构建，实测后再定是否升级内嵌 Node；② 升级各壳内嵌 Node（android 引擎需 26.13.1+ 新归档、ark 需 libnode 24.22.3+、hos 需动 harmonypc-electron——超出本次范围）。
+- 决策选项：① 维持现状构建，实测后再定是否升级内嵌 Node；② 升级各壳内嵌 Node（android 引擎需 26.13.1+ 新归档、ark 需 libnode 24.22.3+）。
 
 ### C2 补丁漂移（流程性，工作量已知）
 
 - dsh-desktop：6 个补丁中 5 个目标文件在 rc.1 已变更（仅 `runner-launch.ts` 未变）→ 新建 `patches/dsh-v0.3.0-rc.2/` 重新锚定。
-- dsh-desktop-hos：14 个补丁覆盖 17 个文件位点已变更（fs/session/webserver/sandbox/locale 等）→ 重锚工作量大，个别补丁（fs 原语类）可能需重新设计。
 - dsh-desktop-android / dsh-desktop-ark：无源码补丁，改用运行时垫片与字符串补丁（flock/sharp/fs 原语/undici/cordis 覆盖层），需在构建期逐验命中性。
 
 ### C3 CI 更新对象确认
@@ -84,7 +80,7 @@ deepseek-harness 上游自 `dsh-v0.2.1-rc.3` 之后连续发布：
 
 ### C4 父工程 tag 重打
 
-各工程 tag `v0.3.0`（父工程 + 四壳 + website）在 rc.1 轮已打。本次流程：更新前 `git tag -d v0.3.0`，完成提交后在**新提交**重打 tag `v0.3.0`。
+各工程 tag `v0.3.0`（父工程 + 三壳 + website）在 rc.1 轮已打。本次流程：更新前 `git tag -d v0.3.0`，完成提交后在**新提交**重打 tag `v0.3.0`。
 
 ## 3. 范围
 
@@ -92,7 +88,6 @@ deepseek-harness 上游自 `dsh-v0.2.1-rc.3` 之后连续发布：
 |---|---|
 | deepseek-harness | 确认 `Branch_dsh-v0.3.0-rc.5`（tag 已存在）状态，无需改动代码 |
 | dsh-desktop | 清理 → **补丁必要性分析**（必要则重锚 / 无必要则删除）→ build-dsh.mjs pin → 构建 → 版本 0.3.0 → tag v0.3.0 |
-| dsh-desktop-hos | 清理 → **补丁必要性分析**（必要则重锚 / 无必要则删除）→ build-dsh.mjs pin → 依赖恢复 → collect-dsh → HAP 构建 → 版本 0.3.0 → tag v0.3.0 |
 | dsh-desktop-ark | 清理 → pin 更新（verify-upstream/assemble-payload）→ assemble-payload → package-payload → HAP 构建 → 版本 0.3.0 → tag v0.3.0 |
 | dsh-desktop-android | 清理 → pin 更新（脚本 + workflow）→ assemble-payload → package-payload → assembleFullRelease（versionCode 300）→ tag v0.3.0 |
 | dsh-desktop-website | 各端构建完成后更新 index.html/index_zh.html/README.md 版本串 → 提交 → tag v0.3.0 |
@@ -102,12 +97,12 @@ deepseek-harness 上游自 `dsh-v0.2.1-rc.3` 之后连续发布：
 ## 4. 排除项
 
 - 鸿蒙真机测试暂缓（用户明确）。
-- harmonypc-electron / dsh-market / dsh-plugins 不动（除非 C1 决策触及其升级）。
+- dsh-market / dsh-plugins 不动（除非 C1 决策触及其升级）。
 - 不改动 Git 分支（除各壳回移 tag 所需的 tag 操作）。
 
 ## 5. 验收标准
 
-- 四个壳应用版本均为 0.3.0，dsh 基线均为 `dsh-v0.3.0-rc.5`。
+- 三个壳应用版本均为 0.3.0，dsh 基线均为 `dsh-v0.3.0-rc.5`。
 - 各壳构建产物可产出（Electron 安装包 / HAP / APK），版本元数据正确。
 - 基本功能四项通过：API KEY 设置、创建工作区、对话、图片分析（Windows x64 / Debian x64 / Ubuntu arm64 / 安卓真机）。
 - 端侧环境能力按 `docs/能力对照清单.md` 矩阵测试。

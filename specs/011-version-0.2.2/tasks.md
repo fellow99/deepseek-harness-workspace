@@ -7,7 +7,6 @@
 
 ## 补丁重锚（rc.1 → rc.3）
 - [x] PB1 desktop 建 `patches/dsh-v0.2.2-rc.3/`（5 补丁复制，--check 全过）
-- [x] PB2 hos 建 `patches/dsh-v0.2.2-rc.3/`（13 补丁；3 重锚 extra-writable-roots/fs-write-bytes/rebrand；--check 全过）
 
 ## dsh-desktop
 - [x] D1 清理中间文件（out/dsh-dist/runtime/.vite）
@@ -17,14 +16,6 @@
 - [x] D5 本地功能测试：API KEY / 工作区 / 对话 / 图片分析
 - [x] D6 端侧能力测试（对照 docs/能力对照清单.md desktop 列）
 - [x] D7 回移 tag v0.2.2
-
-## dsh-desktop-hos
-- [x] H1 清理中间文件（build/.hvigor/oh_modules/dsh-dist）
-- [x] H2 build-dsh.mjs patchDir → rc.3（13 补丁）
-- [x] H3 依赖恢复（ohpm install + pnpm install）
-- [x] H4 build-dsh（13 补丁）→ collect-dsh → 打 tar
-- [x] H5 HAP 构建（deveco-studio-6；accept engines 风险）
-- [ ] H6 真机测试 ⏭️ 延后次日 ／回移 tag v0.2.2
 
 ## dsh-desktop-ark
 - [x] A1 清理中间文件（build/oh_modules/.hvigor/payload-stage）
@@ -56,7 +47,7 @@
 - [ ] R1 requesting-code-review（pin/补丁/脚本变更）
 - [ ] R2 receiving-code-review 处理反馈
 - [ ] R3 回归确认：产物版本/无残留 rc.1/无 API KEY
-- [ ] R4 回移：desktop/hos/ark/android/website v0.2.2
+- [ ] R4 回移：desktop/ark/android/website v0.2.2
 
 ## 多平台测试与 arm64 原生构建（2026-11-15 第三轮）
 - [x] T1 CI 增 linux arm64 原生 runner（`ubuntu-24.04-arm-arm64`→`dist-ubuntu-arm64`），ref 升 rc.3、market v1.73.19、NOOPTS 8192（提交 d9d5a81）
@@ -84,15 +75,13 @@
 - 备注（YAGNI，本次不扩范围）：ptc-runtime-node `launch.ts:28` 同源硬编码 process.execPath，但 desktop standard preset 默认 `tool-executor-ptc` disabled、strace 中 ptc 特征 0 次，默认形态不可达；如未来启用 ptc preset 需同源修复。
 
 ## v0.2.2 tag 全量回移与正式发布触发（2026-11-16，方案②，用户批准）
-- [x] T14a 推送 main：父工程 c159757、hos 7791116、ark 7773f54、android c1dbfb8、website 04c0850 全部 fast-forward（desktop 6f45d3f 已同步）；6 仓库 HEAD==origin/main。
-- [x] T14b v0.2.2 tag（均 lightweight）force 回移到各自最新 HEAD 并 force push，远端 tag 与 HEAD 逐仓校验完全一致：父 c159757 / desktop 6f45d3f / hos 7791116 / ark 7773f54 / android c1dbfb8 / website 04c0850。
+- [x] T14a 推送 main：父工程 c159757、ark 7773f54、android c1dbfb8、website 04c0850 全部 fast-forward（desktop 6f45d3f 已同步）；5 仓库 HEAD==origin/main。
+- [x] T14b v0.2.2 tag（均 lightweight）force 回移到各自最新 HEAD 并 force push，远端 tag 与 HEAD 逐仓校验完全一致：父 c159757 / desktop 6f45d3f / ark 7773f54 / android c1dbfb8 / website 04c0850。
 - [x] T14c 发布工作流触发确认：dsh-desktop Release run **43815119242**（push v* tag → 四平台 build + softprops 自动创建首个公开正式 v0.2.2 Release，非 draft/prerelease）；dsh-desktop-android android-build run **43815173511**（云构建 release 签名 APK + gh release 重建现有 v0.2.2）。
-- 风险备注（用户已接受）：tag push 即正式发布，与早期“只产 artifact”约束不同；本次按用户明确授权的方案②执行。hos/ark/website/父工程无 tag 触发型发布 workflow，仅移 tag。
+- 风险备注（用户已接受）：tag push 即正式发布，与早期“只产 artifact”约束不同；本次按用户明确授权的方案②执行。ark/website/父工程无 tag 触发型发布 workflow，仅移 tag。
 - [x] T14d 发布结果验收（均 success）：
   - dsh-desktop Release run **43815119242**（headSha=6f45d3f）：四平台 build + release 全绿，创建正式 **v0.2.2 Latest Release**（非 draft/prerelease，published 2026-11-16T07:04Z），11 个全平台资产（exe/nupkg/2×deb/2×rpm/dmg/4×zip）；x64 日志证实含 dsh-subprocess-electron-node.patch 与 linux-x64 system.node。
   - dsh-desktop-android run **43815173511**：release 签名 APK 云构建成功，重建 v0.2.2 Release（published 2026-11-16T06:21Z，APK 226229255 B）。
 
 ## 待用户次日裁决
-1. android / ark / hos 真机安装与功能测试（hdc/adb 设备状态）。
-2. HOS engines 风险（Node 22.17 < 24.9）如果运行时出现异常的处理口径。
-3. HOS HAP 工具链：DevEco 对 harmonypc-electron inversify/DI 层报 126 处 ArkTS 严格性错误（pre-existing），需指定与 rc.1 一致的工具链或授权外壳适配。
+1. android / ark 真机安装与功能测试（hdc/adb 设备状态）。

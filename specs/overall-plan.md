@@ -1,7 +1,7 @@
 # overall-plan.md — 整体技术方案
 
 > 工程：`deepseek-harness-workspace`
-> 本文档是 `overall-spec.md` 的技术对应物：描述整个工作区 **HOW** 建成，以及四个交付壳的实现策略。
+> 本文档是 `overall-spec.md` 的技术对应物：描述整个工作区 **HOW** 建成，以及三个交付壳的实现策略。
 > 具体模块实现见各子工程 `specs/<module>/plan.md`。
 > Last Updated: 2026-11-01
 
@@ -14,7 +14,6 @@
 | 版本 | 运行时 | 构建环境 | 产物 |
 |------|--------|----------|------|
 | dsh-desktop | Electron 43（内置 Node） | Node 22 + Electron Forge + Vite | exe/dmg/deb/rpm/zip |
-| dsh-desktop-hos | Electron 37 / Node 22.17（harmonypc-electron） | DevEco Studio / hvigor + Node 18+ | HAP |
 | dsh-desktop-ark | ArkWeb + `libnode.so` 24.2.0（`node::Start`） | DevEco CLT / hvigor + Node 18+ | HAP |
 | dsh-desktop-android | 系统 WebView + `libnode.so` 24.22.1（JNI） | Gradle 8.12 / AGP 8.10.1 / JDK 17 | APK |
 
@@ -24,11 +23,10 @@
 |------|------|------|
 | `deepseek-harness` | `dsh-v0.2.1-rc.2` | Host、Web UI、profile/bundle |
 | `dsh-market` | 各壳锁定 | 插件市场 |
-| `harmonypc-electron` | Electron 37 / Node 22.17 | HarmonyOS Electron 运行时 |
 | `@fellow99/node-bridge` / `@fellow99/node-runtime` | 0.1.0 / 24.2.0 | ark 的 NAPI 桥与 Node 引擎 |
 | `io.github.fellow99:node-bridge` | 0.2.0 | android 的 JNI 桥 |
 | `aosp-node-runtime` | 24.22.1 | android 的 Node 引擎 |
-| pnpm（纯 JS） | 10.34.6 | ark / android / hos 插件安装 |
+| pnpm（纯 JS） | 10.34.6 | ark / android 插件安装 |
 | better-sqlite3 / node:sqlite | ABI 138 / 内置 | 会话持久化与 FTS |
 
 ---
@@ -53,7 +51,7 @@
 
 ### 3.1 共同策略：Host 装配 + 同源 UI
 
-四个壳共享同一套装配范式：
+三个壳共享同一套装配范式：
 
 1. 准备 dsh 运行树（构建 / 物化 / 解包）。
 2. 在应用进程内启动 Host（`runProfile` 或 `node::Start` + `bootstrap`）。
@@ -70,14 +68,7 @@
 - 构建：`scripts/build-dsh.mjs` 应用 3 个 patch、构建 dsh + dsh-market；`collect-dsh.mjs` 物化；`fetch-runtime.mjs` 准备便携 Node/pnpm。
 - 打包：Electron Forge maker（Squirrel/deb/rpm/dmg/zip）；CI 三平台矩阵。
 
-### 3.3 dsh-desktop-hos
-
-- ArkTS `EntryAbility` 启动 Electron-on-HarmonyOS 运行时；主进程 `src-main/main.js` 编排 Host 与窗口。
-- 三阶段构建：`collect-runtime`（copy 运行时 + 定制）→ `build-dsh`（13 patch + 构建）→ `collect-dsh`（物化 + sharp/sqlite/preset 适配）。
-- HarmonyOS 适配：HOME 沙箱、loopback 隔离（wildcard + Host/Origin 改写）、symlink/hardlink 替代、fs 原语 patch。
-- 打包：`dsh-dist.tar.gz` 单文件 + hvigor assembleHap；签名走本地 `signing.*.local.json`。
-
-### 3.4 dsh-desktop-ark
+### 3.3 dsh-desktop-ark
 
 - ArkTS `EntryAbility` / `Index.ets` 承载 ArkWeb；`@fellow99/node-bridge` 在应用进程内 `node::Start`。
 - `payload/bootstrap.js` 解包 `dsh.tar.gz` → `host.js` 启动 Host；`ready.json` 通告端口/token。
@@ -85,7 +76,7 @@
 - 运行形态：`compat`（`--jitless`，零 ACL）默认；`jit` 可选。
 - 构建：`assemble-payload` → `package-payload` → `hvigorw assembleHap`；`runtime.lock.json` 锁定引擎。
 
-### 3.5 dsh-desktop-android
+### 3.4 dsh-desktop-android
 
 - Kotlin `MainActivity` + `DshRuntime` 启动 `libnode.so`（JNI 槽位表桥）；`bootstrap.js` 解包裸 ustar 载荷。
 - `WebShellView` 加载 `http://127.0.0.1:<port>/?token=...`；`HostCapabilities` 提供 17 项冻结能力。
@@ -112,7 +103,7 @@
 
 ### 4.3 日志与诊断
 
-- 统一前缀/通道：desktop `[dsh-desktop]`；hos `[dsh-harmony]` + hilog；ark `app.log` + `ready.json` + `/facts`；android logcat + `/_android/facts`。
+- 统一前缀/通道：desktop `[dsh-desktop]`；ark `app.log` + `ready.json` + `/facts`；android logcat + `/_android/facts`。
 - 诊断信息包含版本、运行时、Host 状态、错误、日志尾；debug-only 端点需门禁。
 - 不记录 token/凭据/API Key。
 
@@ -154,7 +145,6 @@
 | 壳 | 构建命令（摘要） | 产物 | 发布 |
 |----|------------------|------|------|
 | desktop | `npm run build:dsh` → `npm run make` | 三平台安装包 | GitHub Releases |
-| hos | `collect-runtime` → `build-dsh` → `collect-dsh` → `build-debug.ps1` | HAP | AppGallery / 侧载 debug |
 | ark | `assemble-payload --deploy --apply` → `build-hap.sh` | HAP | AppGallery / 侧载 |
 | android | `assemble-payload` → `package-payload` → `provision-engine` → `gradlew assembleFull*` | APK | GitHub Releases / Play（规划） |
 

@@ -12,7 +12,7 @@ deepseek-harness 上游自 `dsh-v0.3.0-rc.5` 之后发布：
 
 `dsh-v0.4.0-alpha.1`（12-23）→ `dsh-v0.4.0-alpha.2`（12-26）→ `dsh-v0.4.0-alpha.3`（12-26）→ **`dsh-v0.4.0-rc.1`（12-26，本次基线，当前最新版）**
 
-各壳工程（desktop / hos / ark / android / website）当前版本 0.3.0，基线 `dsh-v0.3.0-rc.5`。本次需求：**基线升级到 `dsh-v0.4.0-rc.1`，应用版本升 0.4.0，完成后打 tag=v0.4.0**。
+各壳工程（desktop / ark / android / website）当前版本 0.3.0，基线 `dsh-v0.3.0-rc.5`。本次需求：**基线升级到 `dsh-v0.4.0-rc.1`，应用版本升 0.4.0，完成后打 tag=v0.4.0**。
 
 > 注：用户原描述"之前已打 tag=v0.4.0，现移除再重打"——经核查本地与远程均不存在 v0.4.0 tag（最新为 v0.3.0），移除步骤为空操作，直接新打。
 
@@ -32,17 +32,15 @@ deepseek-harness 上游自 `dsh-v0.3.0-rc.5` 之后发布：
 上游 `dsh-v0.3.0-rc.5..dsh-v0.4.0-rc.1` 共 **6825 文件变更**。与补丁目标文件精确交集：
 
 - **dsh-desktop（6 补丁 / 7 目标文件）**：**4 个目标文件被上游变更**——`packages/boot/app-boot/src/profile-context.ts`、`packages/client/ui-settings-models/src/client/index.ts`、`packages/client/ui-settings-models/tests/apply.client.spec.ts`、`packages/sandbox/sandbox-local/src/index.ts` → 需重建 `patches/dsh-v0.4.0-rc.1/`（重锚）。
-- **dsh-desktop-hos（10 补丁 / 23 目标文件）**：**13 个目标文件被上游变更**——根 `package.json`、`attachment-local/src/store.ts`、`ui-conversation`×2、`ui-primitives/src/client/index.ts`、`ui-settings-models`×2、`fs-exec-host/src/index.ts`、`fs-sandbox/src/index.ts`、`webserver/src/index.ts`、`sandbox/src/roots.ts`、`session-persistence-jsonl/src/index.ts`、`file-operations/src/index.ts` → 需重建 `patches/dsh-v0.4.0-rc.1/`（重锚工作量较大，含 fs 原语类与 session-persistence 补丁）。
 - **dsh-desktop-ark / dsh-desktop-android（零源码补丁，运行时垫片 + 物化期字符串补丁）**：垫片目标包中 `attachment-local/src/store.ts`、`fs-sandbox/src/index.ts` 源码有变更；`fs-local` 仅 package.json/locale 变更；node-pty 无变更。字符串锚点（T-001 plugin-manager feature-detect、INTL-SEGMENTER llm/terminal、T-004 fs-local/fs-sandbox export 行）针对**构建产物**——源码未变但 rc.1 默认 TS 编译器换 7.1，产物格式可能漂移；构建期断言会显式报错（"断言先红，不会静默出包"），届时修锚点。
 
 ### C1 壳工程自有代码 vs 18 项破坏性变更（全量扫描结论）
 
-四个壳工程自有代码（src/electron/entry/app/payload/plugins/profiles/scripts）对 18 项破坏性变更所列 API **全部零命中**：
+三个壳工程自有代码（src/electron/entry/app/payload/plugins/profiles/scripts）对 18 项破坏性变更所列 API **全部零命中**：
 
 - `AgentLoop.create`/`AgentFactory`/`agents.create`/`agentCarrier`/`parentAgentOptionsForDelegation`/`agent/request-error`/`dsh-agent-tool-presentation`/`MessageSourceMap`/`session-stop`/`fork`/`scoped-repl`/`reserveDeletion`/workflow/Ralph 工具调用：0 命中
 - `ctx.on()` 调用全部为两参形式（无布尔第三参）→ cordis 4.3.0 EventOptions 变更**不影响**
 - `remote.credentials` 点分服务键：历史写法兼容（上游明确）
-- hos 禁用表 `workflow-ptc`/`tool-workflow`：按 id 文本禁用机制，上游移除后自动 no-op（安全，建议清理死条目）
 - 壳插件工具注册一律走 `defineTool` + `ctx.tools.register` 原生路径，不依赖被移除的 tool-presentation 包
 
 **结论：无"直接坏"的破坏性冲突。**
@@ -56,26 +54,22 @@ deepseek-harness 上游自 `dsh-v0.3.0-rc.5` 之后发布：
 
 ### C3 CUA 平台门 / Node engines / 配置适配
 
-- **CUA 平台门**：rc.1 无变化（`ui-cua` 仍 `disabled: platform !== 'darwin' && !== 'win32'`）→ hos/ark/android 不挂载 CUA，无冲突；desktop Windows 按上游默认启用
+- **CUA 平台门**：rc.1 无变化（`ui-cua` 仍 `disabled: platform !== 'darwin' && !== 'win32'`）→ ark/android 不挂载 CUA，无冲突；desktop Windows 按上游默认启用
 - **Node engines**：无变化（`^24.22.3 || >=26.13.1`），维持 0.3.0 轮决策（各壳内嵌 Node 不满足声明要求但为进程内 Host 架构，engines 属声明性约束；维持现状构建，实测验证）
 - **newFilePreview**：rc.1 起该字段不再生效（profile 仍可加载）——各壳 profiles **未使用**，无需适配
 - **自定义压缩/输出上限配置**：各壳 profiles **无**自定义 compaction 配置，无需适配
-- **workspace-client-environments**（多目录工作区）：hos `harmony-plugin-workspace-picker` 仅注入 `conversation.hero.workspace.directoryFlow` slot（目录流替换），未消费 `workspace/follow` 流、未实现 `IWorkspaces`/`UiWorkspace`、未注册 `workspace.rename` → 不受影响（构建期/运行期核实 slot 名未变）
 
 ### C4 中风险核实项（构建/运行期逐项验证）
 
-1. 四壳 `runProfile`/`profile-boot` 薄入口启发式定位（对构建产物命名/体积/导出面的耦合）
-2. hos `patchAgentPresetsRuntime()` preset YAML 精确缩进假设（**静默失配风险**——无构建期报错，运行期才暴露）
-3. android `webserver/entry-url` 同步 emit 收集语义
-4. hos `ctx.connection.authentication.authenticate` admission 接口
-5. desktop/hos `dsh-host-authentication-desktop` 的 `readSecret` 选项接口（内存闭包，不落盘）
-6. `agent/error`/`agent/status`/`session/event` 事件在 rc.1 仍保留（壳通知/状态转发依赖）
-7. hos `assertClientCopyPatched()` 前端文案守卫的固定包路径
-8. ark/android `assemble-payload`/`smoke-payload` 的固定 dsh 包路径
+1. 三壳 `runProfile`/`profile-boot` 薄入口启发式定位（对构建产物命名/体积/导出面的耦合）
+2. android `webserver/entry-url` 同步 emit 收集语义
+3. desktop `dsh-host-authentication-desktop` 的 `readSecret` 选项接口（内存闭包，不落盘）
+4. `agent/error`/`agent/status`/`session/event` 事件在 rc.1 仍保留（壳通知/状态转发依赖）
+5. ark/android `assemble-payload`/`smoke-payload` 的固定 dsh 包路径
 
 ### C5 tag 处理
 
-各工程 tag `v0.4.0` **当前不存在**（本地+远程核查），无需移除；完成提交后直接新打 tag `v0.4.0`（父工程 + 四壳 + website）。
+各工程 tag `v0.4.0` **当前不存在**（本地+远程核查），无需移除；完成提交后直接新打 tag `v0.4.0`（父工程 + 三壳 + website）。
 
 ## 3. 范围
 
@@ -83,7 +77,6 @@ deepseek-harness 上游自 `dsh-v0.3.0-rc.5` 之后发布：
 |---|---|
 | deepseek-harness | 确认 `Branch_dsh-v0.4.0-rc.1`（HEAD==tag）状态，无需改动代码 |
 | dsh-desktop | 清理 → **补丁重建** `patches/dsh-v0.4.0-rc.1/`（4/7 目标文件漂移，重锚）→ build-dsh.mjs pin → 构建 → 版本 0.4.0 → 提交 → tag v0.4.0 |
-| dsh-desktop-hos | 清理 → **补丁重建** `patches/dsh-v0.4.0-rc.1/`（13/23 目标文件漂移，重锚）→ pin 更新 → collect-dsh → HAP 构建（0.4.0 / versionCode 1300）→ 提交 → tag v0.4.0 |
 | dsh-desktop-ark | 清理 → pin 更新（verify-upstream EXPECTED_TAG / assemble-payload）→ 锚点核实 → assemble-payload → HAP 构建（0.4.0 / versionCode 400）→ 提交 → tag v0.4.0 |
 | dsh-desktop-android | 清理 → pin 更新（脚本 + workflow）→ 字符串锚点核实/重建 → assemble-payload → APK（0.4.0 / versionCode 400）→ 提交 → tag v0.4.0 |
 | dsh-desktop-website | 各端构建完成后更新 index.html/index_zh.html/README.md 版本串 → 提交 → tag v0.4.0 |
@@ -92,14 +85,14 @@ deepseek-harness 上游自 `dsh-v0.3.0-rc.5` 之后发布：
 
 ## 4. 排除项
 
-- harmonypc-electron / dsh-market / dsh-plugins 不动（dsh-market 兼容性已评估通过，维持 pin 1.88.11）。
+- dsh-market / dsh-plugins 不动（dsh-market 兼容性已评估通过，维持 pin 1.88.11）。
 - 不改动 Git 分支（deepseek-harness 分支由用户手工管理）。
-- 本地签名适配（hos `AppScope/app.json5` bundleName、ark `build-profile.json5` signingConfigs）**不提交**（含敏感凭据，严禁入库）。
+- 本地签名适配（ark `build-profile.json5` signingConfigs）**不提交**（含敏感凭据，严禁入库）。
 
 ## 5. 验收标准
 
-- 四个壳应用版本均为 0.4.0，dsh 基线均为 `dsh-v0.4.0-rc.1`。
-- 各壳构建产物可产出（Electron 安装包 / HAP / APK），版本元数据正确（android/ark versionCode 400，hos versionCode 1300）。
+- 三个壳应用版本均为 0.4.0，dsh 基线均为 `dsh-v0.4.0-rc.1`。
+- 各壳构建产物可产出（Electron 安装包 / HAP / APK），版本元数据正确（android/ark versionCode 400）。
 - 基本功能四项通过：API KEY 设置、创建工作区、对话、图片分析（**全部 5 端**：Windows x64 / Debian 12 x64 / Ubuntu 22.04.5 arm64 / 安卓真机 / 鸿蒙真机）。
 - 端侧环境能力按 `docs/能力对照清单.md` 矩阵测试。
 - 文档（website/父 README）版本信息一致；无敏感信息落盘（测试 URL/用户/密码/凭证一律占位符）。

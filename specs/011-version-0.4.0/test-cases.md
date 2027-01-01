@@ -1,6 +1,6 @@
 # 测试用例 — 版本更新 0.4.0（011-version-0.4.0）
 
-> 依据 `docs/能力对照清单.md`（42 行矩阵 × 4 壳）与用户指定测试项。执行环境（**本轮 5 端全测**）：Windows x64 本机、Debian 12 x64（192.168.0.112）、Ubuntu 22.04.5 arm64（192.168.0.119）、安卓真机（已连数据线）、鸿蒙真机（已连数据线）。
+> 依据 `docs/能力对照清单.md`（42 行矩阵 × 3 壳）与用户指定测试项。执行环境（**本轮 5 端全测**）：Windows x64 本机、Debian 12 x64（192.168.0.112）、Ubuntu 22.04.5 arm64（192.168.0.119）、安卓真机（已连数据线）、鸿蒙真机（已连数据线）。
 > 敏感信息规则：测试 URL/用户/密码/凭证/API KEY 一律不落盘，报告用占位符（如 `<API_KEY>`、`<HOST>`）。
 
 ## A. 基本功能四项（每端必测）
@@ -16,9 +16,9 @@
 
 | # | 用例 | 步骤 | 预期 | 环境 |
 |---|---|---|---|---|
-| B1 | 应用版本 | 安装包/APK/HAP 版本元数据 | 0.4.0（android/ark versionCode 400，hos versionCode 1300） | 全部 |
-| B2 | dsh 基线 | 产物内 dsh-dist/node_modules/@deepseek-ai/dsh version | 0.4.0-rc.1 | desktop/hos/ark/android |
-| B3 | 补丁生效 | 启动后无欢迎引导页；目录选择走 browse/选择器；无 HMR 报错 | 补丁行为保持 | desktop/hos |
+| B1 | 应用版本 | 安装包/APK/HAP 版本元数据 | 0.4.0（android/ark versionCode 400） | 全部 |
+| B2 | dsh 基线 | 产物内 dsh-dist/node_modules/@deepseek-ai/dsh version | 0.4.0-rc.1 | desktop/ark/android |
+| B3 | 补丁生效 | 启动后无欢迎引导页；目录选择走 browse/选择器；无 HMR 报错 | 补丁行为保持 | desktop |
 | B4 | 无旧版本串 | grep 产物与仓库文档 0.3.0 / dsh-v0.3.0-rc.5 残留（排除历史日志/specs 历史记录） | 仅历史记录保留 | 全部 |
 | B5 | dsh-market | 产物内 dshmarket 版本 | 1.88.11 | 全部 |
 

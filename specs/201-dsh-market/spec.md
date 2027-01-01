@@ -1,6 +1,6 @@
 # 201 · dsh-market 插件市场（功能规格 · 父工程）
 
-> Module: 201-dsh-market ｜ 范围：`desktop` / `dsh-desktop-hos` / `dsh-desktop-ark` / `dsh-desktop-android`
+> Module: 201-dsh-market ｜ 范围：`desktop` / `dsh-desktop-ark` / `dsh-desktop-android`
 > Status: Implemented（as-built；各壳证据见各自 `logs/` 与本文 §10）｜ Last Updated: 2026-11-01
 > 关联：`013-branding`（应用级品牌）、`110-pnpm-integration`（进程内 pnpm 引擎）、各壳 `201-dsh-market/plan.md`
 
@@ -60,7 +60,7 @@
 ### 3.3 插件管理通道（装卸能力）
 
 - **FR-201-010**：宿主 MUST 在 market bundle mount **之前**提供 `desktopProfiles` 服务，市场经特性检测（`ctx.get('desktopProfiles')`）采用宿主提供的包管理器（由 `110` 实现）。
-- **FR-201-011**：宿主 MUST 通过 `desktopPnpm`（实现市场 `DesktopPnpmLike`）提供 `runPlugin(args, invokingDir, signal)`，实现 MUST 为**进程内**（不 spawn node/pnpm 子进程）——适用于 `hos` / `ark` / `android`。
+- **FR-201-011**：宿主 MUST 通过 `desktopPnpm`（实现市场 `DesktopPnpmLike`）提供 `runPlugin(args, invokingDir, signal)`，实现 MUST 为**进程内**（不 spawn node/pnpm 子进程）——适用于 `ark` / `android`。
 - **FR-201-012**：安装 MUST 经 `desktopPnpm.runPlugin(['add', '<spec>'], dir)`；卸载 MUST 经 `['remove','<name>']` 并同步从 profile bundle 列表 reconcile。
 - **FR-201-013**：`desktop`（Electron）MUST 以**内置便携 Node + pnpm + dsh CLI** 打通装卸通道（Electron 允许 spawn，但应用不带系统 Node/pnpm）。
 - **FR-201-014**：当宿主未提供契约时，系统 MUST 显式记录「安装通道不可用」（不静默），并给出降级/报错路径。
@@ -87,14 +87,14 @@
 
 ## 4. 跨壳差异矩阵（as-built）
 
-| 维度 | `desktop`(Electron) | `dsh-desktop-hos`(Electron-on-HarmonyOS) | `dsh-desktop-ark`(ArkWeb+Node) | `dsh-desktop-android`(WebView+Node) |
-|---|---|---|---|---|
-| 市场版本 pin | `v1.26.0`（历史，见其 spec） | `1.66.7` | `1.66.42` | `1.67.0` |
-| 物化位置 | dsh-dist / 可解析 | `dsh-dist/node_modules/dshmarket` | `<stage>/node_modules/dshmarket` | `<run>/node_modules/dshmarket` |
-| 走哪条安装通道 | 内置便携 Node+pnpm+dsh CLI（spawn） | 进程内 pnpm（契约） | 进程内 pnpm（契约，`--jitless` 兼容层入口） | 进程内 pnpm（契约） |
-| 运行期是否复制到 profile | 否（Electron 解析） | 是（复制，禁 symlink） | 否（bundle 锚点解析） | 否（bundle 锚点解析） |
-| JIT/JITLESS | JIT | JIT（Electron） | `--jitless`（`DSH_OHOS_JITLESS_ENTRY`） | JIT |
-| 产物新鲜度门禁 | 构建期构建 | 构建期**无条件 `npm run build`**（天然新鲜） | 构建期 `assertMarketBuilt` | 构建期 `assertMarketBuilt`（2026-11-01 补） |
+| 维度 | `desktop`(Electron) | `dsh-desktop-ark`(ArkWeb+Node) | `dsh-desktop-android`(WebView+Node) |
+|---|---|---|---|
+| 市场版本 pin | `v1.26.0`（历史，见其 spec） | `1.66.42` | `1.67.0` |
+| 物化位置 | dsh-dist / 可解析 | `<stage>/node_modules/dshmarket` | `<run>/node_modules/dshmarket` |
+| 走哪条安装通道 | 内置便携 Node+pnpm+dsh CLI（spawn） | 进程内 pnpm（契约，`--jitless` 兼容层入口） | 进程内 pnpm（契约） |
+| 运行期是否复制到 profile | 否（Electron 解析） | 否（bundle 锚点解析） | 否（bundle 锚点解析） |
+| JIT/JITLESS | JIT | `--jitless`（`DSH_OHOS_JITLESS_ENTRY`） | JIT |
+| 产物新鲜度门禁 | 构建期构建 | 构建期 `assertMarketBuilt` | 构建期 `assertMarketBuilt`（2026-11-01 补） |
 
 > pin 值存在历史漂移（1.26.0 / 1.66.7 / 1.66.42 / 1.67.0）；按 FR-201-005，各壳 SHOULD 对齐到工作区子模块当前版本。工作区 `dsh-market` 子模块当前为 `1.67.0`。
 
@@ -137,7 +137,7 @@
 
 - 市场为同级源码（`../dsh-market`），版本以常量固定并断言。
 - 设备网络可达 registry 与市场目录源是市场可用前提；不可达时如实记录（C3）。
-- 移动/鸿蒙应用域禁止 spawn 任意 node/pnpm；装卸必须进程内（`hos`/`ark`/`android`）。
+- 移动/鸿蒙应用域禁止 spawn 任意 node/pnpm；装卸必须进程内（`ark`/`android`）。
 - profile 位于载荷内时，换包后已装插件不保留（FR-201-024）。
 
 ---
@@ -158,7 +158,7 @@
 | 根因 | 工作区 `dsh-market` 的**构建产物 `lib/` 落后于源码 `src/`**：`/dsh-market/sidebar-entry` 路由只存在于 `src/routes.ts`，而打出的 `lib/routes.js` 是旧构建（缺该路由）→ 请求落到兜底 → HTTP 405 |
 | 证据（android，2026-11-01） | 修复前 `grep -c sidebar-entry dsh-market/lib/routes.js` = **0**；`src/routes.ts` 含该路由且 mtime 比 `lib/routes.js` 新 5 天 |
 | 修复 | ① 重建 `dsh-market`（`npm run build`）→ `lib/routes.js` 含该路由；② `dsh-desktop-android` 装配加 `assertMarketBuilt()`（`scripts/assemble-payload.mjs`），`src/*.ts` 新于 `lib/*.js` 即构建失败（FR-201-020） |
-| 各壳状态 | `ark`：早已有 `assertMarketBuilt`（本模块 FR 来源）；`android`：本次补齐并验证；`hos`：`scripts/build-dsh.mjs` **构建期无条件 `npm run build`**（天然新鲜，不受影响）；`desktop`：构建期构建 |
+| 各壳状态 | `ark`：早已有 `assertMarketBuilt`（本模块 FR 来源）；`android`：本次补齐并验证；`desktop`：构建期构建 |
 | 回归证据 | android 真机 MIX（Android 8.0/API26）重装后，设置→插件市场→「显示」不再 405（2026-11-01，See `dsh-desktop-android/logs/`） |
 | 预防 | 以 FR-201-020/021 固化：**产物落后于源码即构建失败**，禁止再产出缺路由的残包 |
 
@@ -171,8 +171,8 @@
 | 现象 | 设置 → 插件市场 → 点「安装」→「确认安装」，任务失败；市场只显示 `dsh-market-pnpm/dist/pnpm.cjs` 的 4 行栈尾（`createNewStoreController` → `pkg-manager/client` → `binary-fetcher`） |
 | 真实错误（host stderr） | `Error: ENOENT: no such file or directory, lstat '/tmp'`，位于 pnpm `temp-dir@2.0.0` 的**模块加载期** `realpathSync(os.tmpdir())` |
 | 根因 | **Android 没有 `/tmp`**；libnode 的 `os.tmpdir()` 回退到 `/tmp`，而 pnpm 在 `createNewStoreController`（store 初始化）时 eager require `fetching/binary-fetcher` → `tempy` → `temp-dir`，模块体即 `realpathSync(os.tmpdir())` → ENOENT → 整个 pnpm store 初始化失败 → 所有插件安装失败 |
-| 为何只有 android 复现 | 桌面/宿主有 `/tmp`（或 `%TEMP%`）；`hos`/`ark` 走各自引擎封装。Android 应用域无 `/tmp` |
+| 为何只有 android 复现 | 桌面/宿主有 `/tmp`（或 `%TEMP%`）；`ark` 走引擎封装。Android 应用域无 `/tmp` |
 | 修复（android） | ① `packages/market-android/lib/pnpm-worker.mjs`：在 `import(pnpm)` **之前** `mkdir <profile>/.pnpm-cache/tmp` 并设置 `TMPDIR/TMP/TEMP` + 覆盖 `os.tmpdir()` 指向它；② 强制 `package-import-method=copy`（避开 reflink/hardlink 的 Android 原生/权限问题）；③ 装配期物化 `@reflink/reflink-android-arm64` 存根（防御下一层 reflink require）；④ `pnpm-inprocess.js` 失败时把**完整 worker stderr** 写入 host 日志（市场 UI 只保留栈尾、丢消息首行，导致此前无法定位） |
-| 各壳状态 | `ark`：其 pnpm worker 亦需保证 `os.tmpdir()` 可用（HarmonyOS 同样可能无 `/tmp`）——按本 FR 精神核对；`hos`：Electron/HarmonyOS 走各自链路；`desktop`：有系统 `/tmp`/`%TEMP%` 不受影响 |
+| 各壳状态 | `ark`：其 pnpm worker 亦需保证 `os.tmpdir()` 可用（HarmonyOS 同样可能无 `/tmp`）——按本 FR 精神核对；`desktop`：有系统 `/tmp`/`%TEMP%` 不受影响 |
 | 回归证据 | android 真机 MIX（API26）：安装 `dsh-unlag` 成功 → 落盘 `profiles/android/node_modules/dsh-unlag` → 卡片「✓ 已安装」、`已安装 (1)`（2026-11-01，见 `dsh-desktop-android/logs/20261101-1/evidence/45-market-install-success.png`） |
 | 预防 | 以「临时目录必须在 import pnpm 前就位」为装配/运行前置；`pnpm-inprocess` 失败时务必保留完整 stderr（诊断可观测性） |

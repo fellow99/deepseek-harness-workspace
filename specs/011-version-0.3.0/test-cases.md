@@ -1,6 +1,6 @@
 # 测试用例 — 版本更新 0.3.0（101-version-0.3.0）
 
-> 依据 `docs/能力对照清单.md`（42 行矩阵 × 4 壳）与用户指定测试项。执行环境：Windows x64 本机、Debian 12 x64（192.168.0.112）、Ubuntu 22.04.5 arm64（192.168.0.119）、安卓真机（鸿蒙暂缓）。
+> 依据 `docs/能力对照清单.md`（42 行矩阵 × 3 壳）与用户指定测试项。执行环境：Windows x64 本机、Debian 12 x64（192.168.0.112）、Ubuntu 22.04.5 arm64（192.168.0.119）、安卓真机（鸿蒙暂缓）。
 
 ## A. 基本功能四项（每端必测）
 
@@ -16,8 +16,8 @@
 | # | 用例 | 步骤 | 预期 | 环境 |
 |---|---|---|---|---|
 | B1 | 应用版本 | 安装包/APK/HAP 版本元数据 | 0.3.0（android versionCode 300） | 全部 |
-| B2 | dsh 基线 | 产物内 dsh-dist/node_modules/@deepseek-ai/dsh version | 0.3.0-rc.5 | desktop/hos |
-| B3 | 补丁生效 | 启动后无欢迎引导页；目录选择走 browse；无 HMR 报错 | 补丁行为保持 | desktop/hos |
+| B2 | dsh 基线 | 产物内 dsh-dist/node_modules/@deepseek-ai/dsh version | 0.3.0-rc.5 | desktop |
+| B3 | 补丁生效 | 启动后无欢迎引导页；目录选择走 browse；无 HMR 报错 | 补丁行为保持 | desktop |
 | B4 | 无旧版本串 | grep 产物与仓库文档 0.2.2 / dsh-v0.2.2-rc.3 残留（排除历史日志） | 仅历史记录保留 | 全部 |
 
 ## C. 端侧环境能力矩阵抽查（对照能力对照清单desktop 列，移动端抽样）

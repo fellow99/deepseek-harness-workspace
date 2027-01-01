@@ -1,7 +1,7 @@
 # 品牌化 功能规格（父工程）
 
 > Module: 013-branding（原 `010-assets` 并入）
-> 范围：父工程 + `dsh-desktop`、`dsh-desktop-hos`、`dsh-desktop-ark`、`dsh-desktop-android`（官网 `dsh-desktop-website` 作为物料消费者一并约束）
+> 范围：父工程 + `dsh-desktop`、`dsh-desktop-ark`、`dsh-desktop-android`（官网 `dsh-desktop-website` 作为物料消费者一并约束）
 > Status: Implemented（as-built；各工程实现程度不同）
 > Last Updated: 2026-11-01
 > 修订 r2（包名）：013-branding-r2 将各交付版本的**应用级包名/bundleName** 纳入本模块统一登记，并落实 android 包重命名。签名/版本号仍属 `108-compliance-release` / `011-version-*`。
@@ -51,21 +51,19 @@
 | 交付版本 | 应用级名称 | Web 品牌名 | 品牌位实现 |
 |----------|------------|------------|------------|
 | dsh-desktop | `DSH Desktop` | 上游 UI（未做 Web 品牌位替换） | 应用级：`013-branding` |
-| dsh-desktop-hos | `DSH Desktop` | `DSH Desktop`（`dsh-rebrand` patch） | 应用级 013 + patch |
 | dsh-desktop-ark | `DSH Desktop Ark` | `DSH Desktop`（`205-plugin-branding`） | 应用级 013 + 205 |
 | dsh-desktop-android | `DSH Desktop` | `DSH Desktop`（`205-plugin-branding`） | 应用级 013 + 205 |
 
-> 应用名 `DSH Desktop Ark` 用于区分同一设备上的 Electron 版；该差异必须在 ark 的 013 spec 中显式登记。
+> 应用名 `DSH Desktop Ark` 用于区分同一设备上的其他 DSH 桌面应用；该差异必须在 ark 的 013 spec 中显式登记。
 
 ### 3.1 应用级包名 / bundleName（013-branding-r2）
 
 | 交付版本 | 平台标识 | 包名 / bundleName（r2） |
 |----------|----------|--------------------------|
 | dsh-desktop-android | applicationId/namespace + 源码包路径 | `top.fellow99.dsh.DshDesktopAndroid` |
-| dsh-desktop-hos | bundleName | `top.fellow99.dsh.DshDesktopHos` |
 | dsh-desktop-ark | bundleName | `top.fellow99.dsh.DshDesktopArk` |
 
-> r2 前：android 为 `org.fellow99.dsh.android`，hos 为 `org.fellow99.dsh.DshDesktop`，ark 为 `org.fellow99.dsh.DshDesktopArk`。
+> r2 前：android 为 `org.fellow99.dsh.android`，ark 为 `org.fellow99.dsh.DshDesktopArk`。
 
 ## 4. 功能需求
 
@@ -78,8 +76,8 @@
 ### 4.2 应用级品牌（各子工程）
 
 - FR-013-016（r2）：android 的 `namespace`/`applicationId` MUST 为 `top.fellow99.dsh.DshDesktopAndroid`，且源码包目录与全部 `package`/`import` MUST 与之一致（`<src>/kotlin/top/fellow99/dsh/DshDesktopAndroid/**`）。
-- FR-013-017（r2）：hos 的 bundleName MUST 为 `top.fellow99.dsh.DshDesktopHos`，ark 的 bundleName MUST 为 `top.fellow99.dsh.DshDesktopArk`；其源码/配置中引用旧 bundleName 的位置（适配器、shortcuts_config 等）MUST 同步更新。
-- FR-013-018（r2）：包名/bundleName 变更 MUST 同步更新父工程及三个子工程的 013 spec。
+- FR-013-017（r2）：ark 的 bundleName MUST 为 `top.fellow99.dsh.DshDesktopArk`；其源码/配置中引用旧 bundleName 的位置（适配器、shortcuts_config 等）MUST 同步更新。
+- FR-013-018（r2）：包名/bundleName 变更 MUST 同步更新父工程及各子工程的 013 spec。
 
 - FR-013-004：每个交付版本 MUST 有稳定的应用名，并与窗口/启动标题一致。
 - FR-013-005：桌面版 MUST 提供 Windows `.ico`、macOS `.icns`、Linux `.png` 打包图标，以及窗口/托盘图标。
@@ -154,4 +152,4 @@
 ## 9. 依赖
 
 - 物料：父工程 `assets/`。
-- 下游：`dsh-desktop`（resources/forge/window/tray）、`dsh-desktop-hos`（AppScope/electron/main.js/rebrand patch）、`dsh-desktop-ark`（AppScope/entry/205）、`dsh-desktop-android`（res/manifest/generate-brand-assets/205）、`dsh-desktop-website`（favicon/wordmark）。
+- 下游：`dsh-desktop`（resources/forge/window/tray）、`dsh-desktop-ark`（AppScope/entry/205）、`dsh-desktop-android`（res/manifest/generate-brand-assets/205）、`dsh-desktop-website`（favicon/wordmark）。

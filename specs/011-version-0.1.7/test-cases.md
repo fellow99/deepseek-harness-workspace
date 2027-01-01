@@ -11,9 +11,9 @@
 | 用例 | 步骤 | 预期 |
 |---|---|---|
 | TC-2.1 | desktop `package.json` / `package-lock.json` | version = 0.1.7 |
-| TC-2.2 | grep `0.1.5` / `dsh-v0.1.5-rc.2`（desktop，排除 node_modules/历史 spec/out） | hos 相关以外无遗留有效引用 |
-| TC-2.3 | website index/index_zh/README | Desktop v0.1.7 / dsh-v0.1.7-rc.2；HarmonyOS 保留 v0.1.5 |
-| TC-2.4 | 父工程 README 版本表 | desktop=0.1.7，hos=0.1.5 |
+| TC-2.2 | grep `0.1.5` / `dsh-v0.1.5-rc.2`（desktop，排除 node_modules/历史 spec/out） | 无遗留有效引用 |
+| TC-2.3 | website index/index_zh/README | Desktop v0.1.7 / dsh-v0.1.7-rc.2 |
+| TC-2.4 | 父工程 README 版本表 | desktop=0.1.7 |
 | TC-2.5 | workflows ci.yml / release.yml | dsh-v0.1.7-rc.2 |
 
 ## TC-3 Desktop 打包产物基本功能
@@ -41,4 +41,4 @@
 |---|---|---|
 | TC-6.1 | desktop / website `git tag` | 注解 tag v0.1.7 存在 |
 | TC-6.2 | `git ls-remote --tags` | 远端可见 v0.1.7 |
-| TC-6.3 | 父工程子模块指针 | dsh=rc.2 / desktop=v0.1.7 / website=v0.1.7 / hos、market=main 最新 |
+| TC-6.3 | 父工程子模块指针 | dsh=rc.2 / desktop=v0.1.7 / website=v0.1.7 / market=main 最新 |

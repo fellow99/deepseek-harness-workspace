@@ -4,9 +4,9 @@
 
 ## 准备
 - [x] P0 四个技能确认（git-commit / requesting-code-review / receiving-code-review / specs-based-devflow）
-- [x] P1 rc.5 增量冲突复核：109 提交 vs 补丁/垫片位点，desktop 零交集、hos 仅根 package.json version、垫片目标无实质变更、CUA 平台门已核实
+- [x] P1 rc.5 增量冲突复核：109 提交 vs 补丁/垫片位点，desktop 零交集、垫片目标无实质变更、CUA 平台门已核实
 - [x] P2 spec/plan/test-cases 更新 rc.5；创建日志目录 logs/20261225-1
-- [x] P3 删除各工程旧 tag v0.3.0（父工程 + 四壳 + website）
+- [x] P3 删除各工程旧 tag v0.3.0（父工程 + 三壳 + website）
 
 ## deepseek-harness（上游基线）
 - [x] U0 确认 Branch_dsh-v0.3.0-rc.5 工作树干净、HEAD==tag dsh-v0.3.0-rc.5
@@ -18,13 +18,6 @@
 - [x] D4 build:dsh + collect:dsh + fetch:runtime
 - [x] D5 package/make 产出安装包；核对 dsh-dist 版本 0.3.0-rc.5
 - [x] D6 提交 + 重打 tag v0.3.0
-
-## dsh-desktop-hos
-- [x] H1 清理中间文件（build/.hvigor/oh_modules/dsh-dist/tar）
-- [x] H2 复制补丁目录 → dsh-v0.3.0-rc.5/
-- [x] H3 build-dsh.mjs/README/CI/AGENTS pin 更新；依赖恢复
-- [x] H4 build-dsh → collect-dsh → tar → HAP（0.3.0 / versionCode 1200）
-- [x] H5 提交 + 重打 tag v0.3.0
 
 ## dsh-desktop-ark
 - [x] A1 清理中间文件（build/oh_modules/.hvigor/payload-stage）
@@ -49,7 +42,7 @@
 ## CI 更新
 - [x] CI1 dsh-desktop ci.yml/release.yml → rc.5
 - [x] CI2 dsh-desktop-android android-build.yml → rc.5
-- [x] CI3 dsh-desktop-hos/ark build-hap.yml DSH_TAG → rc.5
+- [x] CI3 dsh-desktop-ark build-hap.yml DSH_TAG → rc.5
 
 ## 调试/测试
 - [x] T1 Windows x64 本机：基本功能四项 + 端侧环境能力测试

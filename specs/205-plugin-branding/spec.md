@@ -1,6 +1,6 @@
 # 205 · 品牌位（Web UI 内部 · 功能规格 · 父工程）
 
-> Module: 205-plugin-branding ｜ 范围：`dsh-desktop-ark` / `dsh-desktop-android`（`hos`/`desktop` 无独立 205：其 Electron 窗口标题/应用名在各自外壳层处理）
+> Module: 205-plugin-branding ｜ 范围：`dsh-desktop-ark` / `dsh-desktop-android`（`desktop` 无独立 205：其 Electron 窗口标题/应用名在外壳层处理）
 > Status: Implemented（as-built）｜ Last Updated: 2026-11-01
 > 关联/边界：`013-branding`（应用级：安装图标、应用名、首启门禁）——**与本模块职责分离**，详见 §3.7。
 
@@ -78,14 +78,14 @@
 
 ## 4. 跨壳差异矩阵（as-built）
 
-| 维度 | `desktop` | `dsh-desktop-hos` | `dsh-desktop-ark` | `dsh-desktop-android` |
-|---|---|---|---|---|
-| 是否提供 | 否（Electron 层处理标题/应用名） | 否（Electron-on-HarmonyOS 外壳层） | 是 | 是 |
-| 插件包 | — | — | `packages/branding-ohos` | `packages/branding-android` |
-| 槽位 | — | — | `sidebar.brand.mark`/`sidebar.brand.name`/`conversation.hero.brand.mark` | 同 ark（移植） |
-| 页面标题 | — | — | `webServer.tapIndex` + 标题守卫 | 同 ark |
-| hero 标语隐藏 | — | — | `webserver/index-inject` style 行（`:has()` 锚点） | 同 ark |
-| 品牌物料 | — | — | 同源 `assets/logo.svg` 几何 | 同源 `assets/logo.png`（#1296db 气泡） |
+| 维度 | `desktop` | `dsh-desktop-ark` | `dsh-desktop-android` |
+|---|---|---|---|
+| 是否提供 | 否（Electron 层处理标题/应用名） | 是 | 是 |
+| 插件包 | — | `packages/branding-ohos` | `packages/branding-android` |
+| 槽位 | — | `sidebar.brand.mark`/`sidebar.brand.name`/`conversation.hero.brand.mark` | 同 ark（移植） |
+| 页面标题 | — | `webServer.tapIndex` + 标题守卫 | 同 ark |
+| hero 标语隐藏 | — | `webserver/index-inject` style 行（`:has()` 锚点） | 同 ark |
+| 品牌物料 | — | 同源 `assets/logo.svg` 几何 | 同源 `assets/logo.png`（#1296db 气泡） |
 
 ---
 

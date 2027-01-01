@@ -4,7 +4,7 @@
 
 ## 准备
 - [x] P0 四个技能确认（git-commit / requesting-code-review / receiving-code-review / specs-based-devflow）
-- [x] P1 rc.5→rc.1 增量冲突复核：6825 文件；desktop 4/7、hos 13/23 补丁目标漂移；壳代码 18 项破坏性 API 零命中；dsh-market 兼容；CUA/Node engines 无变化
+- [x] P1 rc.5→rc.1 增量冲突复核：6825 文件；desktop 4/7 补丁目标漂移；壳代码 18 项破坏性 API 零命中；dsh-market 兼容；CUA/Node engines 无变化
 - [x] P2 spec/plan/test-cases 创建；日志目录 logs/20261227-1
 - [x] P3 specs 改号：101-version-0.3.0 → 011-version-0.3.0（git mv）
 - [x] P4 specs/README.md 索引更新（0.3.0 改号 + 0.4.0 新增；计数与版本表对齐，审查修复）
@@ -21,14 +21,6 @@
 - [x] D5 package 产出；核对 exe 0.4.0 / dsh-dist 0.4.0-rc.1 / dshmarket 1.88.11
 - [x] D6 中风险核实（runProfile 薄入口 351B 有效、agent/error 事件保留、readSecret 接口保留）
 - [x] D7 提交 20703d6（含审查修复 2f07417）+ 打 tag v0.4.0
-
-## dsh-desktop-hos
-- [x] H1 清理中间文件（build/.hvigor/oh_modules/dsh-dist/tar）
-- [x] H2 补丁重建 patches/dsh-v0.4.0-rc.1/（10 补丁：welcome-notice 复用 desktop；fs-primitives/hardlink-to-rename/rebrand 重锚；其余 6 原样）
-- [x] H3 build-dsh.mjs pin + AppScope version 0.4.0/versionCode 1300 + README/README_zh/AGENTS/CI pin
-- [x] H4 collect-runtime → build-dsh → collect-dsh → tar(--format=ustar) → ohpm install → HAP（0.4.0 / 1300 / 450.9MB）
-- [x] H5 中风险核实（preset/collect-dsh 构建通过；assertClientCopyPatched 守卫通过；workspace-picker 实测可用）
-- [x] H6 提交 e7f1a0e（含审查修复 3ea2d04）+ 打 tag v0.4.0（本地 bundleName 适配未提交）
 
 ## dsh-desktop-ark
 - [x] A1 清理中间文件（build/oh_modules/.hvigor/entry/build）
@@ -52,7 +44,7 @@
 
 ## CI 更新
 - [x] CI1 dsh-desktop ci.yml/release.yml → dsh-v0.4.0-rc.1
-- [x] CI2 dsh-desktop-android android-build.yml DSH_HARNESS_REF → dsh-v0.4.0-rc.1（hos/ark workflow 同步更新）
+- [x] CI2 dsh-desktop-android android-build.yml DSH_HARNESS_REF → dsh-v0.4.0-rc.1（ark workflow 同步更新）
 
 ## 代码审查
 - [x] R1 requesting-code-review 发起多仓库 diff 审查（2C+5I+3M）
@@ -64,9 +56,9 @@
 - [ ] T2 Debian 12 x64（192.168.0.112）：⛔ 阻塞（测试机网络不可达，SSH 22 不通，本机网段 192.168.137.x）
 - [ ] T3 Ubuntu 22.04.5 arm64（192.168.0.119）：⛔ 阻塞（同上）
 - [x] T4 安卓真机：APK 安装 + 四项 + 能力矩阵 6/6 ✅（测试用同版本 fullDebug，结束恢复安装 release APK）
-- [x] T5 鸿蒙真机：HOS（HAP 0.4.0/1300）+ ARK（HAP 0.4.0/400）四项 + 能力自检 ✅（ARK shell/grep 按已知边界）
+- [x] T5 鸿蒙真机：ARK（HAP 0.4.0/400）四项 + 能力自检 ✅（ARK shell/grep 按已知边界）
 - [x] T6 测试报告（TEST_REPORT.md / TEST_CHECKLIST.md；敏感信息零落盘）
 
 ## Bug 修复 / 回归
-- [x] B1 构建期问题修复（hos ArkTS ohpm install、hardlink 补丁 import 修复、android CLI 资产重投放等，见 DEV_CHECKLIST）
+- [x] B1 构建期问题修复（hardlink 补丁 import 修复、android CLI 资产重投放等，见 DEV_CHECKLIST）
 - [x] B2 REPORT/DEV_CHECKLIST/TEST_REPORT 更新；最终父工程提交与 tag

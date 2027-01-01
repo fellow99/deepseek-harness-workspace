@@ -10,9 +10,9 @@
 
 ```
 deepseek-harness-workspace/
-├── README.md / README_zh.md          # 工作区总览、四版能力矩阵、版本表
+├── README.md / README_zh.md          # 工作区总览、三版能力矩阵、版本表
 ├── LICENSE                           # MIT
-├── .gitmodules                       # 8 个 submodule 定义
+├── .gitmodules                       # 6 个 submodule 定义
 ├── .gitignore
 │
 ├── assets/                           # 全产品公共物料源（logo / 截图 / 协议文本）
@@ -37,16 +37,13 @@ deepseek-harness-workspace/
 │   └── 013-branding/                  # 品牌化（公共，原 010-assets）
 │
 ├── dsh-desktop/                      # [submodule] Electron 桌面壳
-├── dsh-desktop-hos/                  # [submodule] Electron on HarmonyOS Edition
 ├── dsh-desktop-ark/                  # [submodule] HarmonyOS Edition（ArkWeb + Node）
 ├── dsh-desktop-android/              # [submodule] Android Edition（WebView + Node）
 ├── deepseek-harness/                 # [submodule] dsh 上游宿主
 ├── dsh-market/                       # [submodule] 可视化插件市场
-├── harmonypc-electron/               # [submodule] Electron-on-HarmonyOS 运行时
 ├── dsh-desktop-website/              # [submodule] 产品官网
 ├── dsh-plugins/                      # 通用 dsh 插件（当前仅 README）
-├── skills/                           # 通用 dsh 技能（当前仅 README）
-└── harmonypc-electron-versions/      # 运行时归档 + Node header 指南（非 submodule）
+└── skills/                           # 通用 dsh 技能（当前仅 README）
 ```
 
 ---
@@ -56,17 +53,14 @@ deepseek-harness-workspace/
 | 目录 | 类型 | 角色 | 被谁消费 |
 |------|------|------|----------|
 | `dsh-desktop` | submodule | Electron 桌面壳（Windows/Linux/macOS） | — |
-| `dsh-desktop-hos` | submodule | Electron on HarmonyOS Edition（HAP） | — |
 | `dsh-desktop-ark` | submodule | HarmonyOS Edition（ArkWeb + 进程内 Node，HAP） | — |
 | `dsh-desktop-android` | submodule | Android Edition（系统 WebView + 进程内 Node，APK） | — |
-| `deepseek-harness` | submodule | 被封装的上游宿主（dsh） | 四个壳工程 |
-| `dsh-market` | submodule | 内置可视化插件市场（`dshmarket`） | 四个壳工程 |
-| `harmonypc-electron` | submodule | Electron-on-HarmonyOS 运行时 | `dsh-desktop-hos` |
+| `deepseek-harness` | submodule | 被封装的上游宿主（dsh） | 三个壳工程 |
+| `dsh-market` | submodule | 内置可视化插件市场（`dshmarket`） | 三个壳工程 |
 | `dsh-desktop-website` | submodule | 产品官网 | — |
 | `dsh-plugins` | 普通目录 | 通用/可共享 dsh 插件 | 任意壳工程 |
 | `skills` | 普通目录 | 通用/可共享 dsh 技能 | 任意壳工程 |
-| `harmonypc-electron-versions` | 普通目录 | 运行时发布归档与重建指南 | harmony 工具链 |
-| `assets` | 普通目录 | 全产品公共物料源 | 四个壳工程 + 官网 |
+| `assets` | 普通目录 | 全产品公共物料源 | 三个壳工程 + 官网 |
 | `specs` | 普通目录 | 父工程规范文档 | 全员 |
 
 ---
@@ -90,26 +84,7 @@ dsh-desktop/
 └── specs/                # 000/012/013/1XX/2XX 规范
 ```
 
-### 3.2 dsh-desktop-hos
-
-```
-dsh-desktop-hos/
-├── AppScope/             # 应用身份：app.json5、app_name、应用图标
-├── electron/             # Electron-on-HarmonyOS 入口模块（ELF/资源）
-├── web_engine/           # ArkUI Web 桥接 HAR（Adapter / AdapterBind）
-├── src-main/             # 自研主进程编排（main.js 单文件）
-├── profiles/desktop/     # dsh desktop profile
-├── patches/<dsh-tag>/    # 13 个 dsh patch（含 rebrand / filesystem 适配）
-├── plugins/              # 工程内专用 dsh 插件（harmony-plugin-*）
-├── skills/               # 工程内专用技能（harmony-runtime-capabilities）
-├── runtime-overlays/     # 运行时定制覆盖层
-├── native/               # 原生构建辅助
-├── scripts/              # collect-runtime / build-dsh / collect-dsh / build-debug
-├── dsh-dist/             # 物化后的 dsh 运行树（生成物）
-└── specs/                # 013/1XX/2XX/3XX 规范
-```
-
-### 3.3 dsh-desktop-ark
+### 3.2 dsh-desktop-ark
 
 ```
 dsh-desktop-ark/
@@ -123,7 +98,7 @@ dsh-desktop-ark/
 └── specs/                # 013/101-108/110/119/2XX 规范
 ```
 
-### 3.4 dsh-desktop-android
+### 3.3 dsh-desktop-android
 
 ```
 dsh-desktop-android/
@@ -164,38 +139,38 @@ specs/
 
 ## 5. 编号与目录映射（全工作区）
 
-| 编号 | 父工程 | dsh-desktop | dsh-desktop-hos | dsh-desktop-ark | dsh-desktop-android |
-|------|--------|-------------|-----------------|-----------------|---------------------|
-| 000 | — | — | — | — | `000-scaffold`（000 例外） |
-| 011 | `011-version-*` | — | — | — | — |
-| 012 | `012-building-workflow` | `012-building-workflow` | —（鸿蒙暂无） | —（鸿蒙暂无） | `012-building-workflow` |
-| 013 | `013-branding` | `013-branding` | `013-branding` | `013-branding` | `013-branding` |
-| 101 | — | `101-runtime-launch-orchestration` | `101-runtime-launch-orchestration` | `101-runtime-launch-orchestration` | `101-runtime-launch-orchestration` |
-| 102 | — | — | `102-payload-pipeline` | `102-payload-pipeline` | `102-payload-pipeline` |
-| 103 | — | `103-window-shell` | `103-window-shell` | `103-arkweb-shell` | `103-webview-shell` |
-| 104 | — | — | `104-host-capability-bridge` | `104-host-capability-bridge` | `104-host-capability-bridge` |
-| 105 | — | `105-upstream-adapter-bundle` | `105-upstream-adapter-bundle` | `105-upstream-adapter-bundle` | `105-upstream-adapter-bundle` |
-| 106 | — | — | — | `106-workspace-picker` | `106-workspace-picker` |
-| 107 | — | — | — | `107-diagnostics-observability` | `107-diagnostics-observability` |
-| 108 | — | — | — | `108-compliance-release` | `108-compliance-release` |
-| 109 | — | — | — | —（改到 119） | `109-agent-keepalive` |
-| 110 | — | — | `110-pnpm-integration` | `110-pnpm-integration` | `110-pnpm-integration` |
-| 111 | — | — | `111-build-pipeline` | — | — |
-| 112 | — | — | `112-tool-bash` | — | — |
-| 113 | — | `113-tray` | — | — | — |
-| 114 | — | `114-lifecycle-safety` | `114-lifecycle-safety` | — | — |
-| 115 | — | `115-host` | `115-host` | — | — |
-| 116 | — | `116-notification` | — | — | — |
-| 117 | — | — | `117-runtime-provisioning` | — | — |
-| 118 | — | `118-preload-bridge` | — | — | — |
-| 119 | — | — | — | `119-jitless` | — |
-| 201 | `201-dsh-market` | `201-dsh-market` | `201-dsh-market` | `201-dsh-market` | `201-dsh-market` |
-| 202 | — | — | `202-plugin-fs-mutate` | — | — |
-| 203 | — | — | `203-plugin-workspace-picker` | — | — |
-| 204 | `204-plugin-git` | — | `204-plugin-git` | `204-plugin-git` | `204-plugin-git` |
-| 205 | `205-plugin-branding` | — | — | `205-plugin-branding` | `205-plugin-branding` |
-| 206 | — | — | — | — | `206-plugin-fs-search` |
-| 301 | — | — | `301-skill-runtime-capabilities` | — | — |
+| 编号 | 父工程 | dsh-desktop | dsh-desktop-ark | dsh-desktop-android |
+|------|--------|-------------|-----------------|---------------------|
+| 000 | — | — | — | `000-scaffold`（000 例外） |
+| 011 | `011-version-*` | — | — | — |
+| 012 | `012-building-workflow` | `012-building-workflow` | —（鸿蒙暂无） | `012-building-workflow` |
+| 013 | `013-branding` | `013-branding` | `013-branding` | `013-branding` |
+| 101 | — | `101-runtime-launch-orchestration` | `101-runtime-launch-orchestration` | `101-runtime-launch-orchestration` |
+| 102 | — | — | `102-payload-pipeline` | `102-payload-pipeline` |
+| 103 | — | `103-window-shell` | `103-arkweb-shell` | `103-webview-shell` |
+| 104 | — | — | `104-host-capability-bridge` | `104-host-capability-bridge` |
+| 105 | — | `105-upstream-adapter-bundle` | `105-upstream-adapter-bundle` | `105-upstream-adapter-bundle` |
+| 106 | — | — | `106-workspace-picker` | `106-workspace-picker` |
+| 107 | — | — | `107-diagnostics-observability` | `107-diagnostics-observability` |
+| 108 | — | — | `108-compliance-release` | `108-compliance-release` |
+| 109 | — | — | —（改到 119） | `109-agent-keepalive` |
+| 110 | — | — | `110-pnpm-integration` | `110-pnpm-integration` |
+| 111 | — | — | — | — |
+| 112 | — | — | — | — |
+| 113 | — | `113-tray` | — | — |
+| 114 | — | `114-lifecycle-safety` | — | — |
+| 115 | — | `115-host` | — | — |
+| 116 | — | `116-notification` | — | — |
+| 117 | — | — | — | — |
+| 118 | — | `118-preload-bridge` | — | — |
+| 119 | — | — | `119-jitless` | — |
+| 201 | `201-dsh-market` | `201-dsh-market` | `201-dsh-market` | `201-dsh-market` |
+| 202 | — | — | — | — |
+| 203 | — | — | — | — |
+| 204 | `204-plugin-git` | — | `204-plugin-git` | `204-plugin-git` |
+| 205 | `205-plugin-branding` | — | `205-plugin-branding` | `205-plugin-branding` |
+| 206 | — | — | — | `206-plugin-fs-search` |
+| 301 | — | — | — | — |
 
 ---
 
@@ -203,15 +178,13 @@ specs/
 
 | 类别 | 位置 | 说明 |
 |------|------|------|
-| 工作区 submodule 定义 | `.gitmodules` | 8 个 submodule |
+| 工作区 submodule 定义 | `.gitmodules` | 6 个 submodule |
 | 父工程物料源 | `assets/` | logo / 协议 / 截图 |
 | 父工程文档 | `docs/` | 能力矩阵、推广方案、上游提案 |
 | 父工程规范 | `specs/` | 本目录 |
 | desktop 打包 | `dsh-desktop/forge.config.ts` | 图标、maker、extraResource |
 | desktop 构建 | `dsh-desktop/scripts/build-dsh.mjs` | dsh patch + 构建 + market |
 | desktop CI | `dsh-desktop/.github/workflows/{ci,release}.yml` | 三平台构建 |
-| hos 构建 | `dsh-desktop-hos/scripts/{collect-runtime,build-dsh,collect-dsh}.mjs` | 三阶段 |
-| hos 签名 | `dsh-desktop-hos/signing.*.local.json`（gitignored） | 本机签名材料 |
 | ark 构建 | `dsh-desktop-ark/scripts/{assemble-payload,package-payload,build-hap}.mjs/.sh` | 载荷 + HAP |
 | ark 依赖 | `dsh-desktop-ark/oh-package.json5` | `@fellow99/node-bridge` / `@fellow99/node-runtime` |
 | android 构建 | `dsh-desktop-android/gradlew` + `app/build.gradle.kts` | APK / flavor / 签名 |

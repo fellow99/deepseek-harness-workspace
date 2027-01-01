@@ -9,14 +9,14 @@
 
 ### 1.1 目的（Why this module exists）
 
-本模块定义整个工作区的**构建工作流**：在代码托管平台（GitHub Actions）上自动完成“准备同级源码 → 应用 patch/装配 → 构建产物 → 上传/发布”的流水线，保证四个交付版本中**有 CI 的版本**（桌面版、Android 版）可重复构建与发布。
+本模块定义整个工作区的**构建工作流**：在代码托管平台（GitHub Actions）上自动完成“准备同级源码 → 应用 patch/装配 → 构建产物 → 上传/发布”的流水线，保证各交付版本中**有 CI 的版本**（桌面版、Android 版）可重复构建与发布。
 
 ### 1.2 解决的问题
 
-- 四个壳依赖同一批上游/兄弟工程（dsh、dsh-market、运行时），版本必须与 patch/载荷锁定一致；手工构建容易漂移。
+- 各壳依赖同一批上游/兄弟工程（dsh、dsh-market、运行时），版本必须与 patch/载荷锁定一致；手工构建容易漂移。
 - 桌面版需要 Windows / Linux / macOS 三平台产物，本地无法一次覆盖。
 - Android 版需要引擎投放、载荷装配、签名注入、版本注入与 Release 发布，步骤多且易错。
-- 鸿蒙工程（hos / ark）的构建/签名依赖 DevEco Studio / hvigor 与本地签名材料，当前无 GitHub Actions 流水线。
+- 鸿蒙工程（ark）的构建/签名依赖 DevEco Studio / hvigor 与本地签名材料，当前无 GitHub Actions 流水线。
 
 ### 1.3 范围
 
@@ -29,7 +29,7 @@
 
 **不包含：**
 
-- 鸿蒙工程（`dsh-desktop-hos`、`dsh-desktop-ark`）的构建流水线；其构建/签名见各自 `specs/111-build-pipeline`、`specs/108-compliance-release` 等模块。
+- 鸿蒙工程（`dsh-desktop-ark`）的构建流水线；其构建/签名见各自 `specs/108-compliance-release` 等模块。
 - 代码签名/公证的具体密钥管理（只规定“不入库、经 Secrets/本地文件注入”）。
 - 商店上架审核流程。
 
