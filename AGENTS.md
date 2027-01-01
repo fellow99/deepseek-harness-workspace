@@ -9,23 +9,22 @@
 
 ## 一、工作区是什么
 
-本仓库是一个**纯子模块容器**：将所有需要一起交付 deepseek-harness（dsh）桌面应用的项目以 **git submodule** 平铺在同级目录，使每个壳工程所需的 `../deepseek-harness`、`../dsh-market`、`../harmonypc-electron` 兄弟目录引用在容器内即可解析。
+本仓库是一个**纯子模块容器**：将所有需要一起交付 deepseek-harness（dsh）桌面应用的项目以 **git submodule** 平铺在同级目录，使每个壳工程所需的 `../deepseek-harness`、`../dsh-market` 兄弟目录引用在容器内即可解析。
+
+> 注：`dsh-desktop-hos`（Electron on HarmonyOS Edition）已**停止维护**，作为归档工程脱离本工作区（仓库：<https://github.com/fellow99/dsh-desktop-hos>），不再在本工作区维护。
 
 | 目录 | 角色 | 类型 |
 |---|---|---|
 | `dsh-desktop/` | **Desktop** — Electron 外壳（Windows / Linux / macOS），Electron 43 | 子模块 |
-| `dsh-desktop-hos/` | **Electron on HarmonyOS Edition** — 鸿蒙 2in1/平板，Electron 37 运行时 | 子模块 |
 | `dsh-desktop-ark/` | **HarmonyOS Edition** — 系统 ArkWeb + 进程内 Node v24.2.0，无 Electron | 子模块 |
 | `dsh-desktop-android/` | **Android Edition** — 系统 WebView + 进程内 Node v26.13.0（APK） | 子模块 |
 | `deepseek-harness/` | 被封装的上游 Agent 主机（dsh，官方源码引用） | 子模块 |
 | `dsh-market/` | 内置可视化插件市场（npm 包 `dshmarket`） | 子模块 |
-| `harmonypc-electron/` | Electron-on-HarmonyOS 运行时（Electron 37 / Node 22.17） | 子模块 |
-| `dsh-desktop-website/` | 四款 Edition 的产品官网（纯静态） | 子模块 |
+| `dsh-desktop-website/` | 各 Edition 的产品官网（纯静态） | 子模块 |
 | `dsh-plugins/` | 通用可共享 dsh 插件（`dsh-plugin-XXX`） | 普通目录 |
 | `skills/` | 通用可共享 dsh 工具技能（kebab-case） | 普通目录 |
 | `specs/` | 父工程 as-built 规格体系（0XX 公共 / 2XX 跨壳插件） | 普通目录 |
 | `docs/` | 工作区文档（能力对照清单、推广方案等） | 普通目录 |
-| `harmonypc-electron-versions/` | 运行时发布归档 + Electron 头文件指南（不入库） | 普通目录 |
 
 **共享架构**：所有壳工程都以「进程内 Host + webserver + 同源数据面」运行官方未改动的 dsh Web UI——零 CORS、零鉴权、零自定义协议、零上游改动。
 
@@ -79,9 +78,7 @@
 | `dsh-market/` | ✅ 已建 | 233 文件 / 4,016 节点 |
 | `dsh-desktop/` | ✅ 已建 | 24 文件 / 168 节点 |
 | `dsh-desktop-android/` | ✅ 已建 | 495 文件 / 8,738 节点 |
-| `dsh-desktop-hos/` | ✅ 已建 | 274 文件 / 4,527 节点 |
 | `dsh-desktop-ark/` | ✅ 已建 | 118 文件 / 1,631 节点 |
-| `harmonypc-electron/` | ✅ 已建 | 176 文件 / 3,173 节点 |
 | `dsh-desktop-website/` | ✅ 已建 | 2 文件 / 4 节点 |
 
 **父工程根目录**（本目录）同样已建立 `.codegraph/` **聚合索引**，包含全部子模块的代码（子模块为实体检出文件，路径以 `子目录/...` 前缀保留）。因此：
@@ -133,12 +130,10 @@ exit 0
 | 子工程 | AGENTS.md | 工作区中角色 |
 |---|---|---|
 | `dsh-desktop/` | `dsh-desktop/AGENTS.md` | Electron 桌面壳（主壳，架构参考） |
-| `dsh-desktop-hos/` | `dsh-desktop-hos/AGENTS.md` | Electron on HarmonyOS Edition |
 | `dsh-desktop-ark/` | `dsh-desktop-ark/AGENTS.md` | HarmonyOS Edition（ArkWeb + Node） |
 | `dsh-desktop-android/` | `dsh-desktop-android/AGENTS.md` | Android Edition（WebView + Node） |
 | `deepseek-harness/` | `deepseek-harness/AGENTS.md`（上游权威文档） | 被封装的上游主机 |
 | `dsh-market/` | `dsh-market/AGENTS.md` | 内置插件市场 |
-| `harmonypc-electron/` | `harmonypc-electron/AGENTS.md` | Electron-on-HarmonyOS 运行时 |
 | `dsh-desktop-website/` | `dsh-desktop-website/AGENTS.md` | 产品官网 |
 
 > `deepseek-harness/` 为上游源码引用，其 `AGENTS.md` 是上游权威开发规范（`CLAUDE.md` 为其符号链接），**不要覆写**；在该工程内工作时遵循上游规范，并遵守本文件第三节的 CodeGraph 更新规范。
